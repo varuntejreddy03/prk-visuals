@@ -359,8 +359,8 @@ function Cover() {
           <figure className="plate cover-plate">
             <div className="plate-mat">
               <picture>
-                <source media="(max-width: 700px)" srcSet={MEDIA + 'hero-mobile.webp'} />
-                <img src={MEDIA + 'hero.webp'} alt="A bride smiling during her wedding ceremony" width="1280" height="580" fetchPriority="high" />
+                
+                <img src={MEDIA + 'gallery/prk-04.webp'} alt="A bride smiling during her wedding ceremony" width="1280" height="580" fetchPriority="high" />
               </picture>
             </div>
             <figcaption>
@@ -406,6 +406,16 @@ function FilmsPreview() {
       </div>
     </section>
   );
+}
+
+
+const gallery = Array.from({length:17},(_,i)=>`gallery/prk-${String(i+1).padStart(2,'0')}.webp`);
+function GalleryPreview(){
+ return <section id="gallery" className="chapter gallery"><div className="shell">
+ <Folio chapter="02" name="Gallery" />
+ <div className="chapter-head reveal"><h2>Real <em>frames.</em></h2><p className="chapter-note">Weddings, family and the small moments<br/>between the big ones.</p></div>
+ <div className="gallery-grid">{gallery.map((g,i)=><figure key={g} className="gallery-item reveal"><img src={MEDIA+g} alt={`PRK Visuals photograph ${i+1}`} loading="lazy" /></figure>)}</div>
+ </div></section>;
 }
 
 function Ticker() {
@@ -880,8 +890,8 @@ function AboutPage() {
           <figure className="plate page-about-plate reveal">
             <div className="plate-mat">
               <picture>
-                <source media="(max-width: 700px)" srcSet={MEDIA + 'hero-mobile.webp'} />
-                <img src={MEDIA + 'hero.webp'} alt="A bride smiling during her wedding ceremony" width="1280" height="580" />
+                
+                <img src={MEDIA + 'gallery/prk-04.webp'} alt="A bride smiling during her wedding ceremony" width="1280" height="580" />
               </picture>
             </div>
             <figcaption>
@@ -1160,6 +1170,7 @@ function App() {
           <>
             <Cover />
             <FilmsPreview />
+            <GalleryPreview />
             <Ticker />
             <Manifesto />
             <ServicesSummary />
