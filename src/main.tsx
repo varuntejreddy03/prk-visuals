@@ -347,6 +347,13 @@ function EnquiryCta({ href = '/contact', heading }: { href?: string; heading?: R
 function Cover() {
   return (
     <section id="top" className="cover poster" aria-labelledby="cover-title">
+      <figure className="poster-photo" aria-hidden="true">
+        <video className="poster-video" autoPlay muted loop playsInline preload="metadata"
+          poster={MEDIA + 'hero.webp'}>
+          <source src={MEDIA + 'hero.webm'} type="video/webm" />
+          <source src={MEDIA + 'hero.mp4'} type="video/mp4" />
+        </video>
+      </figure>
       <div className="poster-copy">
         <p className="poster-eyebrow"><span className="eyebrow-dot" aria-hidden="true" /> Wedding films &amp; photography</p>
         <h1 id="cover-title" className="poster-title">Filmed with<br/><em>feeling.</em></h1>
@@ -359,18 +366,7 @@ function Cover() {
         </div>
         <p className="poster-meta">Weddings <span aria-hidden="true">·</span> Receptions <span aria-hidden="true">·</span> Teasers <span aria-hidden="true">·</span> Highlights</p>
       </div>
-      <figure className="poster-photo">
-        <video className="poster-video" autoPlay muted loop playsInline preload="metadata"
-          poster={MEDIA + 'hero.webp'} aria-label="Wedding film playing in the background">
-          <source src={MEDIA + 'hero.webm'} type="video/webm" />
-          <source src={MEDIA + 'hero.mp4'} type="video/mp4" />
-        </video>
-      </figure>
-      <nav className="poster-contents" aria-label="Contents">
-        {contents.map((c) => (
-          <a key={c.href} href={c.href}><span>{c.n}</span> {c.label}</a>
-        ))}
-      </nav>
+      <a className="poster-scroll" href="#weddings" aria-label="Scroll to weddings"><span aria-hidden="true" /></a>
     </section>
   );
 }
@@ -1165,8 +1161,8 @@ function App() {
         scrollTrigger: { trigger: '.ticker', start: 'top bottom', end: 'bottom top', scrub: 1 },
       });
       /* Hero video: slow cinematic push-in, settles (no scroll drift) */
-      gsap.fromTo('.poster-video', { scale: 1.14, opacity: 0 },
-        { scale: 1.02, opacity: 1, duration: 2.2, ease: 'power2.out' });
+      gsap.fromTo('.poster-video', { scale: 1.06, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 2.2, ease: 'power2.out' });
       /* Buttons: gentle lift on hover (desktop pointers only) */
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         gsap.utils.toArray<HTMLElement>('.btn, .poster-watch, .watch-link').forEach((el) => {

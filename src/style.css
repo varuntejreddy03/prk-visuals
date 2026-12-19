@@ -1545,3 +1545,55 @@ section[id],span.anchor-alias{scroll-margin-top:calc(var(--nav-h) + 16px)}
   .poster-photo .poster-video{position:absolute;inset:0}
   .poster-photo{position:relative}
 }
+
+/* ——— Full-screen video hero (best wedding-site pattern) ———
+   One screen, video edge to edge, copy overlaid bottom-left on a
+   soft gradient. No split navy block, no contents strip, nothing
+   between the visitor and the film. Bride sits right of frame, so
+   copy lives bottom-left and the portrait crop favours her. */
+.poster{position:relative;display:block;margin:0;border-radius:0;overflow:hidden;
+  height:calc(100svh - var(--nav-h));min-height:600px;background:#071826;color:#fff;
+  padding:0;isolation:isolate}
+.poster-photo{position:absolute;inset:0;order:0;z-index:-2;margin:0;height:auto;
+  min-height:0;aspect-ratio:auto;border-radius:0;overflow:hidden}
+.poster-photo .poster-video{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:62% 30%}
+.poster::after{content:"";position:absolute;inset:0;z-index:-1;display:block;
+  background:linear-gradient(0deg,rgba(4,18,29,.88) 0%,rgba(4,18,29,.55) 30%,rgba(4,18,29,0) 58%),
+             linear-gradient(90deg,rgba(4,18,29,.5) 0%,rgba(4,18,29,0) 55%),
+             linear-gradient(180deg,rgba(4,18,29,.35) 0%,rgba(4,18,29,0) 22%)}
+.poster-copy{position:absolute;left:0;right:0;bottom:0;order:0;max-width:760px;
+  min-height:0;display:block;
+  padding:clamp(24px,4.5vw,64px);padding-bottom:clamp(40px,6vh,72px)}
+.poster-eyebrow{background:rgba(7,24,38,.35);border-color:rgba(255,255,255,.35)}
+.poster-title{font-size:clamp(3.2rem,6.4vw,5.8rem);line-height:1.02;margin:18px 0 14px;
+  text-shadow:0 2px 30px rgba(4,18,29,.45)}
+.poster-sub{font-size:clamp(1rem,1.4vw,1.12rem);max-width:44ch;color:#EAF4F9}
+.poster .cover-ctas{display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;margin-top:26px}
+.poster .cover-ctas .btn,.poster-watch{width:auto;flex:none;min-height:52px;
+  padding:14px 26px;font-size:15px}
+.poster-meta{margin-top:22px;color:#C7DCE8}
+.poster-scroll{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(40px,6vh,72px);
+  width:26px;height:44px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;
+  display:flex;justify-content:center;padding-top:8px}
+.poster-scroll span{width:4px;height:9px;border-radius:999px;background:#fff;
+  animation:poster-scroll-dot 1.9s ease-in-out infinite}
+@keyframes poster-scroll-dot{0%{transform:translateY(0);opacity:1}
+  60%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+
+
+@media(max-width:760px){
+  .poster{height:calc(100svh - var(--nav-h));min-height:540px}
+  .poster-photo .poster-video{object-position:60% 26%}
+  .poster::after{background:linear-gradient(0deg,rgba(4,18,29,.92) 0%,rgba(4,18,29,.62) 36%,rgba(4,18,29,.05) 64%),
+             linear-gradient(180deg,rgba(4,18,29,.3) 0%,rgba(4,18,29,0) 20%)}
+  .poster-copy{padding:20px;padding-bottom:34px;max-width:none}
+  .poster-title{font-size:clamp(2.6rem,11.5vw,3.2rem);margin:14px 0 10px}
+  .poster-sub{font-size:14.5px;line-height:1.55;max-width:38ch}
+  .poster .cover-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .poster .cover-ctas .btn,.poster-watch{width:100%;justify-content:center;
+    min-height:50px;padding:12px 8px;font-size:14px}
+  .poster-meta{margin-top:16px;font-size:10px}
+  .poster-scroll{display:none}
+}
+@media(prefers-reduced-motion:reduce){.poster-scroll span{animation:none}}
