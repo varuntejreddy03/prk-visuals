@@ -2161,3 +2161,5 @@ section[id],span.anchor-alias{scroll-margin-top:calc(var(--nav-h) + 16px)}
 @media(max-width:760px){
   .colophon-grid>.footer-services{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
 }
+.poster-instagram{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;border:1px solid rgba(255,255,255,.35);border-radius:99px;background:rgba(7,24,38,.45);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.poster-instagram:hover{border-color:#56D5FB;color:#56D5FB}

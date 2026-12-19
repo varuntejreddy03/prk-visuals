@@ -356,7 +356,7 @@ function EnquiryCta({ href = '/contact', heading }: { href?: string; heading?: R
 /* ————————————————— Sections (shared across pages) ————————————————— */
 
 const heroSlides = [
-  { src: 'gallery/prk-04.webp', alt: 'A bride holding her veil, photographed by PRK Visuals', label: 'The bride' },
+  { src: 'gallery/prk-12.webp', alt: 'A couple at their wedding ceremony, photographed by PRK Visuals', label: 'The ceremony' },
   { src: 'gallery/prk-10.webp', alt: 'A bride in profile with a red veil', label: 'The details' },
   { src: 'gallery/prk-14.webp', alt: 'A couple together in warm light', label: 'The couple' },
   { src: 'gallery/prk-11.webp', alt: 'A wedding ritual with flowers', label: 'The rituals' },
@@ -395,6 +395,11 @@ function Cover() {
           </FilmDialog>
         </div>
         <p className="poster-meta">Weddings <span aria-hidden="true">·</span> Receptions <span aria-hidden="true">·</span> Teasers <span aria-hidden="true">·</span> Highlights</p>
+        {slide === heroSlides.length - 1 && (
+          <a className="poster-instagram" href={instagram} target="_blank" rel="noreferrer">
+            <Camera size={15} /> More on Instagram — @prk_visuals
+          </a>
+        )}
         <div className="poster-dots" role="tablist" aria-label="Hero photographs">
           {heroSlides.map((h, i) => (
             <button key={h.src} type="button" role="tab" aria-selected={i === slide}
