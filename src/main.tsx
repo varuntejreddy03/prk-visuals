@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowRight, ArrowUp, Check, Copy, Mail, Menu, Phone, Play, X, MessageCircle, SquarePlay } from 'lucide-react';
+import { ArrowRight, ArrowUp, Check, Copy, Mail, Menu, Phone, Play, X, MessageCircle, SquarePlay, Camera } from 'lucide-react';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/dm-serif-display';
 import '@fontsource/dm-serif-display/400-italic.css';
@@ -31,6 +31,7 @@ const phone = '+919110590830';
 const phoneDisplay = '+91 91105 90830';
 const email = 'prkvisuals@gmail.com';
 const channel = 'https://www.youtube.com/@prkvisuals';
+const instagram = 'https://www.instagram.com/prk_visuals/';
 
 const films = [
   { id: '-xcKuJpjgpw', slug: 'karishma-ali-baig', title: 'Karishma & Ali Baig', kind: 'Wedding teaser', descriptor: 'A Beautiful Beginning — the teaser.', cover: 'film-one.webp', plate: 'Plate 01' },
@@ -643,7 +644,7 @@ function FaqSection() {
               ['How do we check if our date is available?', 'Send your date and city on WhatsApp, by email, or through the enquiry form. We’ll confirm availability and talk through what you’d like covered.'],
               ['What should we share in the enquiry?', 'Your wedding date, venue or city, and which functions you’d like covered — haldi, wedding, reception, or all of them. Rough details are fine; everything else can be decided together.'],
               ['Can we book film and photography together?', 'Yes — choose “Film & photography” in the enquiry, or tell us if you only need one of them.'],
-              ['Where can we watch more of your work?', 'On our YouTube channel, @prkvisuals. The two weddings in Chapter 01 are a good place to start.'],
+              ['Where can we watch more of your work?', 'On our YouTube channel, @prkvisuals, and on Instagram, @prk_visuals. The two weddings in Chapter 01 are a good place to start.'],
               ['How do we reach you quickly?', `Call or WhatsApp ${phoneDisplay}, or email ${email}.`],
             ].map(([q, a], i) => (
               <details key={q} open={i === 0}>
@@ -711,6 +712,10 @@ function EnquirySection({
               <a href={channel} target="_blank" rel="noreferrer">
                 <span className="folio-label aqua">YouTube</span>
                 <span className="contact-value">@prkvisuals ↗</span>
+              </a>
+              <a href={instagram} target="_blank" rel="noreferrer">
+                <span className="folio-label aqua">Instagram</span>
+                <span className="contact-value">@prk_visuals ↗</span>
               </a>
             </div>
             <p className="enquire-steps">1 · You send the enquiry&nbsp;&nbsp;→&nbsp;&nbsp;2 · We confirm your date&nbsp;&nbsp;→&nbsp;&nbsp;3 · We talk through coverage</p>
@@ -1659,6 +1664,9 @@ function App() {
               <a className="footer-youtube" href={channel} target="_blank" rel="noreferrer">
                 <SquarePlay size={17} /> YouTube — @prkvisuals
               </a>
+              <a className="footer-youtube" href={instagram} target="_blank" rel="noreferrer">
+                <Camera size={17} /> Instagram — @prk_visuals
+              </a>
             </div>
 
             <nav aria-label="Explore">
@@ -1676,6 +1684,9 @@ function App() {
               <a href={`mailto:${email}`}><Mail size={15} /> {email}</a>
               <a href={`https://wa.me/${phone.slice(1)}`} target="_blank" rel="noreferrer">
                 <MessageCircle size={15} /> WhatsApp
+              </a>
+              <a href={instagram} target="_blank" rel="noreferrer">
+                <Camera size={15} /> Instagram — @prk_visuals
               </a>
               <span className="colophon-domain">prkvisuals.com</span>
             </div>
