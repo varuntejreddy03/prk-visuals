@@ -360,7 +360,7 @@ const heroSlides = [
   { src: 'gallery/prk-10.webp', alt: 'A bride in profile with a red veil', label: 'The details' },
   { src: 'gallery/prk-14.webp', alt: 'A couple together in warm light', label: 'The couple' },
   { src: 'gallery/prk-11.webp', alt: 'A wedding ritual with flowers', label: 'The rituals' },
-  { src: 'gallery/prk-15.webp', alt: 'A wedding ceremony with family and guests', label: 'The celebration' },
+  { src: 'hero-last.webp', alt: 'A family jumping together in silhouette against a golden sunset', label: 'The celebration' },
 ] as const;
 
 function Cover() {
