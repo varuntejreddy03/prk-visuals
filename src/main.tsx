@@ -360,7 +360,11 @@ function Cover() {
         <p className="poster-meta">Weddings <span aria-hidden="true">·</span> Receptions <span aria-hidden="true">·</span> Teasers <span aria-hidden="true">·</span> Highlights</p>
       </div>
       <figure className="poster-photo">
-        <img src={MEDIA + 'gallery/prk-04.webp'} alt="A bride smiling during her wedding ceremony" fetchPriority="high" />
+        <video className="poster-video" autoPlay muted loop playsInline preload="metadata"
+          poster={MEDIA + 'hero.webp'} aria-label="Wedding film playing in the background">
+          <source src={MEDIA + 'hero.webm'} type="video/webm" />
+          <source src={MEDIA + 'hero.mp4'} type="video/mp4" />
+        </video>
       </figure>
       <nav className="poster-contents" aria-label="Contents">
         {contents.map((c) => (
@@ -939,6 +943,30 @@ function App() {
     service: 'Not sure yet', functions: [], note: '',
   });
   const formRef = useRef<HTMLFormElement>(null);
+  const [loading, setLoading] = useState(() =>
+    typeof window !== 'undefined' &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !new URLSearchParams(window.location.search).has('noanim'));
+  const loaderRef = useRef<HTMLDivElement>(null);
+
+  /* Logo loading animation: logo rises, cyan line fills, curtain lifts.
+     Runs once on first load, max ~1.5s, never blocks interaction after. */
+  useEffect(() => {
+    if (!loading) return;
+    const el = loaderRef.current;
+    if (!el) { setLoading(false); return; }
+    const tl = gsap.timeline({ onComplete: () => setLoading(false) });
+    tl.fromTo(el.querySelector('.loader-logo'), { y: 26, opacity: 0, scale: 0.94 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' })
+      .fromTo(el.querySelector('.loader-bar span'), { scaleX: 0 },
+        { scaleX: 1, duration: 0.8, ease: 'power2.inOut' }, '-=0.25')
+      .fromTo(el.querySelector('.loader-tag'), { opacity: 0, letterSpacing: '.5em' },
+        { opacity: 1, letterSpacing: '.32em', duration: 0.6, ease: 'power2.out' }, '-=0.6')
+      .to(el, { yPercent: -100, duration: 0.65, ease: 'power4.inOut', delay: 0.12 });
+    const failSafe = window.setTimeout(() => setLoading(false), 2600);
+    return () => { window.clearTimeout(failSafe); tl.kill(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
@@ -1078,14 +1106,14 @@ function App() {
         });
       };
       /* Hero: title letters rise one by one, rest staggers after */
-      gsap.utils.toArray<HTMLElement>('.poster-title').forEach((el) => letterIn(el, false, 0.1));
-      gsap.from('.poster-eyebrow', { y: 18, opacity: 0, letterSpacing: '.45em', duration: 1, ease: 'power3.out' });
+      const heroDelay = document.querySelector('.loader') ? 1.6 : 0.1;
+      gsap.utils.toArray<HTMLElement>('.poster-title').forEach((el) => letterIn(el, false, heroDelay));
+      gsap.from('.poster-eyebrow', { y: 18, opacity: 0, letterSpacing: '.45em', duration: 1, ease: 'power3.out', delay: heroDelay });
       gsap.from('.poster-sub, .poster .cover-ctas, .poster-meta', {
-        y: 30, opacity: 0, duration: 0.95, stagger: 0.14, ease: 'power3.out', delay: 0.55,
+        y: 30, opacity: 0, duration: 0.95, stagger: 0.14, ease: 'power3.out', delay: heroDelay + 0.45,
       });
       /* Hero photo stays put: no scale/parallax, so the crop and the
          bride's face never drift under the copy while scrolling. */
-      gsap.from('.poster-photo img', { opacity: 0, duration: 1.1, ease: 'power2.out' });
       /* All section/page headings: letter-by-letter on scroll into view */
       gsap.utils.toArray<HTMLElement>(
         '.chapter-head h2, .chapter-head h1, .faq-head h1, .faq-head h2, .about-copy h2, .enquire-copy h1, .cta-band h2, .film-detail h2, .form-title',
@@ -1136,6 +1164,18 @@ function App() {
         xPercent: -12, ease: 'none',
         scrollTrigger: { trigger: '.ticker', start: 'top bottom', end: 'bottom top', scrub: 1 },
       });
+      /* Hero video: slow cinematic push-in, settles (no scroll drift) */
+      gsap.fromTo('.poster-video', { scale: 1.14, opacity: 0 },
+        { scale: 1.02, opacity: 1, duration: 2.2, ease: 'power2.out' });
+      /* Buttons: gentle lift on hover (desktop pointers only) */
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        gsap.utils.toArray<HTMLElement>('.btn, .poster-watch, .watch-link').forEach((el) => {
+          el.addEventListener('mouseenter', () => gsap.to(el, { y: -3, duration: 0.35, ease: 'power3.out' }));
+          el.addEventListener('mouseleave', () => gsap.to(el, { y: 0, duration: 0.45, ease: 'power3.out' }));
+        });
+      }
+      /* Footer logo + colophon soft rise */
+      batch('.colophon-top, .colophon-grid > *', { y: 28, opacity: 0, duration: 0.85, ease: 'power3.out' });
     });
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 350);
     return () => { window.clearTimeout(refresh); ctx.revert(); };
@@ -1279,6 +1319,13 @@ function App() {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
+      {loading && (
+        <div className="loader" ref={loaderRef} aria-hidden="true">
+          <img className="loader-logo" src={MEDIA + 'prk-logo.webp'} width="365" height="220" alt="" />
+          <div className="loader-bar"><span /></div>
+          <p className="loader-tag">Filmed with feeling</p>
+        </div>
+      )}
 
       {/* ——— Ink folio masthead ——— */}
       <header className={`masthead${scrolled ? ' is-scrolled' : ''}`}>
