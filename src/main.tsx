@@ -342,16 +342,16 @@ function Cover() {
   return (
     <section id="top" className="cover poster" aria-labelledby="cover-title">
       <div className="poster-copy">
-        <p className="poster-eyebrow">PRK Visuals — Est. for love</p>
-        <h1 id="cover-title" className="poster-title">Filmed<br/>with<br/>feeling.</h1>
-        <p className="poster-sub">Weddings · Receptions · Teasers</p>
+        <p className="poster-eyebrow"><span className="eyebrow-dot" aria-hidden="true" /> Wedding films &amp; photography</p>
+        <h1 id="cover-title" className="poster-title">Filmed with<br/><em>feeling.</em></h1>
+        <p className="poster-sub">The vows, the voices, the moments you were too busy living to notice — filmed as your day unfolds.</p>
         <div className="cover-ctas">
-          <a className="btn btn-cream" href="/contact">Book your date</a>
+          <a className="btn btn-cream" href="/contact">Book your date <ArrowRight size={16} /></a>
           <FilmDialog film={films[1]}>
-            <button type="button" className="poster-watch"><Play size={16} fill="currentColor" /> Watch a film</button>
+            <button type="button" className="poster-watch"><span className="watch-disc"><Play size={13} fill="currentColor" /></span> Watch a film</button>
           </FilmDialog>
         </div>
-        <p className="poster-contact"><a href={`mailto:${email}`}>{email}</a><br/><a href={`tel:${phone}`}>{phoneDisplay}</a></p>
+        <p className="poster-meta">Weddings <span aria-hidden="true">·</span> Receptions <span aria-hidden="true">·</span> Teasers <span aria-hidden="true">·</span> Highlights</p>
       </div>
       <figure className="poster-photo">
         <img src={MEDIA + 'gallery/prk-04.webp'} alt="A bride smiling during her wedding ceremony" fetchPriority="high" />
@@ -926,6 +926,7 @@ function App() {
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
   const [sent, setSent] = useState(false);
   const [barVisible, setBarVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [form, setForm] = useState<FormState>({
     date: '', city: '', name: '', whatsapp: '',
@@ -1073,7 +1074,7 @@ function App() {
       /* Hero: title letters rise one by one, rest staggers after */
       gsap.utils.toArray<HTMLElement>('.poster-title').forEach((el) => letterIn(el, false, 0.1));
       gsap.from('.poster-eyebrow', { y: 18, opacity: 0, letterSpacing: '.45em', duration: 1, ease: 'power3.out' });
-      gsap.from('.poster-sub, .poster .cover-ctas, .poster-contact', {
+      gsap.from('.poster-sub, .poster .cover-ctas, .poster-meta', {
         y: 30, opacity: 0, duration: 0.95, stagger: 0.14, ease: 'power3.out', delay: 0.55,
       });
       gsap.from('.poster-photo img', { scale: 1.16, duration: 1.8, ease: 'power2.out' });
@@ -1148,6 +1149,7 @@ function App() {
       const overEnquire = enquire ? enquire.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
       const overFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
       setBarVisible(pastCover && !overEnquire && !overFooter);
+      setScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -1276,7 +1278,7 @@ function App() {
       <a href="#main" className="skip">Skip to content</a>
 
       {/* ——— Ink folio masthead ——— */}
-      <header className="masthead">
+      <header className={`masthead${scrolled ? ' is-scrolled' : ''}`}>
         <div className="shell masthead-inner">
           <a href="/" className="brand" aria-label="PRK Visuals — home">
             <img src={MEDIA + 'prk-logo.webp'} width="365" height="220" alt="PRK Visuals" />
