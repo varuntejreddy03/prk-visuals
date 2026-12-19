@@ -6,7 +6,11 @@ import { ArrowRight, ArrowUp, Check, Copy, Mail, Menu, Phone, Play, X, MessageCi
 import '@fontsource-variable/dm-sans';
 import '@fontsource/dm-serif-display';
 import '@fontsource/dm-serif-display/400-italic.css';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './style.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /* ————————————————————————————————————————————————
    PRK VISUALS — "ISSUE No. 01 · The Wedding Issue"
@@ -1022,27 +1026,71 @@ function App() {
     });
   }, [route.path, route.search]);
 
-  /* Reveal-on-scroll — content is visible by default; JS only
-     arms elements below the fold, so no-JS never hides anything.
-     Re-armed on every page change. */
+  /* GSAP motion (X-reference style): hero stagger, poster parallax,
+     ScrollTrigger batch reveals for cards/sections, gallery stagger.
+     Content is visible by default; gsap.from only, so no-JS / reduced
+     motion / ?noanim never hides anything. Re-run per page. */
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (new URLSearchParams(window.location.search).has('noanim')) return;
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-      }),
-      { threshold: 0.1, rootMargin: '0px 0px -6% 0px' },
-    );
-    els.forEach((el) => {
-      if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
-        el.classList.add('will-reveal');
-        io.observe(el);
-      }
+    const ctx = gsap.context(() => {
+      /* Hero poster entrance */
+      gsap.from('.poster-eyebrow, .poster-sub, .poster .cover-ctas, .poster-contact', {
+        y: 26, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', delay: 0.15,
+      });
+      gsap.from('.poster-title', { y: 60, opacity: 0, duration: 1.1, ease: 'power3.out' });
+      gsap.from('.poster-photo img', { scale: 1.14, duration: 1.6, ease: 'power2.out' });
+      /* Poster photo parallax on scroll */
+      gsap.to('.poster-photo img', {
+        yPercent: 10, ease: 'none',
+        scrollTrigger: { trigger: '.poster', start: 'top top', end: 'bottom top', scrub: true },
+      });
+      /* Page heads */
+      gsap.from('.page-head h1, .faq-head h1, .enquire-copy h1', {
+        y: 44, opacity: 0, duration: 0.95, ease: 'power3.out',
+      });
+      /* Section / card batch reveals */
+      const batch = (sel: string, vars: gsap.TweenVars) => {
+        gsap.utils.toArray<HTMLElement>(sel).forEach((el) => {
+          gsap.from(el, {
+            ...vars,
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          });
+        });
+      };
+      batch('.chapter-head, .manifesto blockquote, .drop-cap, .cta-band-inner, .combo-band, .services-note, .films-foot, .about-copy, .film-detail-grid > div, .other-film, .faq-list, .enquire-copy, .enquiry-form', { y: 36, opacity: 0, duration: 0.9, ease: 'power3.out' });
+      batch('.film-plate', { y: 56, opacity: 0, scale: 0.985, duration: 1, ease: 'power3.out' });
+      batch('.index-row', { x: -34, opacity: 0, duration: 0.8, ease: 'power3.out' });
+      batch('.process-grid li', { y: 42, opacity: 0, duration: 0.85, ease: 'power3.out' });
+      batch('.contents-cell', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out' });
+      /* Gallery: staggered rise + gentle image parallax */
+      gsap.set('.gallery-item', { opacity: 0 });
+      ScrollTrigger.batch('.gallery-item', {
+        start: 'top 92%', once: true,
+        onEnter: (els) => gsap.fromTo(els, { y: 44, opacity: 0, scale: 0.97 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.85, stagger: 0.07, ease: 'power3.out', overwrite: true }),
+      });
+      gsap.utils.toArray<HTMLElement>('.gallery-item img').forEach((img) => {
+        gsap.fromTo(img, { yPercent: -4 }, {
+          yPercent: 4, ease: 'none',
+          scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      });
+      /* Film / plate image parallax */
+      gsap.utils.toArray<HTMLElement>('.film-frame img, .plate-mat img').forEach((img) => {
+        gsap.fromTo(img, { yPercent: -3, scale: 1.08 }, {
+          yPercent: 3, scale: 1.08, ease: 'none',
+          scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      });
+      /* Ticker speeds with scroll direction feel via scrub x */
+      gsap.to('.ticker-track', {
+        xPercent: -12, ease: 'none',
+        scrollTrigger: { trigger: '.ticker', start: 'top bottom', end: 'bottom top', scrub: 1 },
+      });
     });
-    return () => io.disconnect();
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 350);
+    return () => { window.clearTimeout(refresh); ctx.revert(); };
   }, [route.path]);
 
   /* Mobile sticky bar: after the cover / page head, hidden over

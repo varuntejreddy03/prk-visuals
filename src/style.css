@@ -880,3 +880,164 @@ h1,h2,h3{font-weight:400}
   .poster .cover-ctas{flex-direction:column;align-items:stretch}
   .poster-watch{justify-content:center}
 }
+
+/* ——— Mobile-first polish + motion (GSAP) · F Terracotta kept ———
+   X-reference cues: pill buttons w/ press feedback, rounded cards,
+   horizontal chip rails, floating bottom bar, staggered reveals. */
+html,body{overflow-x:hidden}
+.btn,.poster-watch,.chip,.watch-link,.index-link,.text-link,.menu-button,.fallback-link{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn:active,.poster-watch:active,.chip:active,.sticky-bar a:active{transform:scale(.97)}
+.btn,.poster-watch,.chip{transition:background .25s,color .25s,transform .15s ease}
+.film-plate,.index-row,.process-grid li,.gallery-item,.contents-cell{will-change:transform,opacity}
+.gallery-item img{transform:scale(1.09)}
+.poster-photo{overflow:hidden}
+.poster-photo img{transform:scale(1.05)}
+
+@media(max-width:760px){
+  :root{--shell:calc(100% - 32px)}
+  body{font-size:16px;line-height:1.6}
+  .shell{width:var(--shell)}
+  .chapter{padding:56px 0}
+  .folio{margin-bottom:28px;padding-bottom:12px}
+  .chapter-head{margin-bottom:32px;gap:12px}
+  .chapter-head h2,.chapter-head h1,.faq-head h1,.about-copy h2,.enquire-copy h1{font-size:clamp(2.3rem,11vw,3rem);line-height:1.02}
+  .chapter-note{font-size:15px}
+
+  /* Masthead compact */
+  .masthead-inner{min-height:58px;gap:8px}
+  .brand img{height:30px}
+  .masthead-actions .btn-small{padding:10px 16px;font-size:13px;min-height:44px}
+  .menu-button{min-height:44px}
+  .menu-overlay{padding-top:84px}
+  .menu-label{font-size:2rem}
+
+  /* Poster hero mobile */
+  .poster{display:flex;flex-direction:column}
+  .poster-photo{order:-1;height:44svh;min-height:320px;border-radius:0 0 28px 28px}
+  .poster-copy{padding:28px 20px 8px}
+  .poster-eyebrow{font-size:11px}
+  .poster-title{font-size:clamp(3rem,14vw,4.2rem);margin:18px 0 14px}
+  .poster-sub{font-size:1.05rem}
+  .poster .cover-ctas{margin-top:24px;gap:12px}
+  .poster .cover-ctas .btn,.poster-watch{width:100%;min-height:56px;justify-content:center;font-size:16px}
+  .poster-contact{margin-top:26px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 20px}
+  .poster-contact br{display:none}
+  .poster-contents{flex-wrap:nowrap;overflow-x:auto;padding:14px 16px;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .poster-contents::-webkit-scrollbar{display:none}
+  .poster-contents a{flex:none;padding:10px 16px;border:1px solid rgba(255,246,233,.45);border-radius:999px;min-height:44px}
+
+  /* Film cards */
+  .film-plate{background:var(--ink-panel);border:1px solid var(--rule-on-ink);border-radius:24px;padding:12px 12px 20px}
+  .film-plate + .film-plate{margin-top:28px}
+  .film-frame{border-radius:16px;padding:0;border:0;aspect-ratio:16/10}
+  .film-frame img{border-radius:16px}
+  .play-disc{width:64px;height:64px;background:var(--terra);color:var(--cream);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .film-caption{margin-top:18px;padding:0 6px}
+  .film-caption h3{font-size:1.8rem;margin:8px 0 6px}
+  .film-descriptor{margin-bottom:14px}
+  .film-links{gap:10px}
+  .film-links .watch-link{flex:1;justify-content:center;min-height:52px;padding:12px 14px;border-radius:999px;background:var(--cream);color:var(--terra-deep);text-decoration:none}
+  .film-links .film-page-link{background:transparent;color:var(--cream);border:1px solid rgba(255,246,233,.5)}
+  .films-foot{margin-top:36px;padding-top:22px;gap:14px}
+  .films-channel{font-size:11px}
+  .films-cta{font-size:1.25rem}
+  .films-cta a{margin-top:8px;min-height:52px;padding:12px 22px;border:1px solid rgba(255,246,233,.5);border-radius:999px;text-decoration:none;color:var(--cream);justify-content:center}
+
+  /* Gallery masonry-ish 2 col */
+  .gallery-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .gallery-item{border-radius:18px}
+  .gallery-item:nth-child(3n+1){grid-row:span 2}
+  .gallery-item:nth-child(3n+1) img{aspect-ratio:auto;height:100%;min-height:100%}
+  .gallery-item img{aspect-ratio:4/3.4}
+
+  /* Ticker */
+  .ticker{padding:12px 0}
+  .ticker-item{font-size:1.15rem;gap:20px;padding-right:20px}
+
+  /* Manifesto */
+  .chapter-numeral{font-size:4.4rem;margin-bottom:0}
+  .manifesto blockquote{font-size:1.5rem;margin:16px 0 24px}
+  .drop-cap{font-size:1rem}
+
+  /* Services as cards */
+  .index-rows{border-top:0}
+  .index-rows::before{display:none}
+  .index-row{display:block;background:#fff8ee;border:1px solid var(--rule-on-paper);border-radius:22px;padding:22px 20px;margin-bottom:14px}
+  .index-row:hover{padding-left:20px;background:#fff8ee}
+  .index-num{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--terra);color:var(--cream);font-size:11px;margin-bottom:14px}
+  .index-row h3{font-size:1.7rem;margin-bottom:8px}
+  .index-copy p{font-size:15px}
+  .index-link{margin-top:16px;width:100%;justify-content:center;min-height:52px;border-radius:999px;background:var(--terra);color:var(--cream)}
+  .index-link .chevron-mark{filter:brightness(3)}
+  .services-note{font-size:11px;line-height:1.9}
+  .services-all{margin:12px 0 0;min-height:52px;padding:12px 22px;border:1px solid var(--terra);border-radius:999px;justify-content:center;text-decoration:none}
+  .combo-band{border-top:0;background:var(--paper-deep);border-radius:24px;padding:26px 22px;margin-top:28px}
+  .combo-actions .btn{width:100%;min-height:56px}
+
+  /* About / plates */
+  .plate-mat{border-radius:20px;padding:8px}
+  .plate figcaption{flex-direction:column;gap:4px;font-size:10px}
+  .about-copy{margin-top:32px}
+  .about-copy .lede{font-size:1.15rem;margin:18px 0 14px}
+  .about-contact{gap:6px 20px}
+  .about-contact a{min-height:44px}
+  .text-link{min-height:52px}
+
+  /* Process cards 1 col */
+  .process-grid{grid-template-columns:1fr;gap:14px;border-top:0;padding-top:0}
+  .process-grid li{background:#fff8ee;border:1px solid var(--rule-on-paper);border-radius:22px;padding:22px 20px;display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:start}
+  .process-num{font-size:2.4rem;margin:0;grid-row:span 2;color:var(--terra)}
+  .process-grid h3{font-size:1.3rem;margin-bottom:4px}
+  .process-grid p{font-size:15px}
+
+  /* FAQ cards */
+  .faq-list{border-top:0}
+  .faq-list details{background:#fff8ee;border:1px solid var(--rule-on-paper);border-radius:18px;margin-bottom:10px;padding:0 18px}
+  .faq-list summary{min-height:64px;font-size:1.15rem;padding:16px 0}
+  .faq-list details p{padding:0 0 20px;font-size:15px}
+
+  /* CTA band */
+  .cta-band-actions .btn{width:100%;min-height:56px}
+  .cta-band h2{font-size:2.5rem}
+
+  /* Enquiry form cards/chips */
+  .enquire-copy .lede{font-size:1.1rem;margin:20px 0 28px}
+  .contact-rows a{padding:16px 0}
+  .enquiry-form{background:var(--ink-panel);border:1px solid var(--rule-on-ink);border-radius:24px;padding:24px 18px;margin-top:8px}
+  .form-title{font-size:1.6rem;margin-bottom:26px}
+  .field{margin-bottom:24px}
+  .field input,.field textarea{background:rgba(251,243,231,.06);border:1px solid var(--rule-on-ink);border-radius:14px;padding:14px 16px;min-height:54px}
+  .field input:focus,.field textarea:focus{border:1px solid var(--terra);padding-bottom:14px}
+  .chips{gap:8px}
+  .chip{min-height:48px;padding:11px 16px;font-size:14px}
+  .message-preview{border-radius:16px;padding:18px}
+  .btn-submit{min-height:58px;font-size:15px;letter-spacing:.02em;white-space:normal}
+  .form-fallbacks{gap:6px 24px}
+  .enquire-steps{line-height:1.9}
+
+  /* Footer */
+  .colophon{padding-bottom:132px}
+  .colophon-top{margin-bottom:36px}
+  .colophon-tagline{font-size:1.9rem}
+  .colophon-grid{gap:30px;padding-top:32px}
+  .colophon-grid a{min-height:48px}
+  .colophon-base{flex-direction:column;align-items:flex-start;gap:8px}
+
+  /* Floating pill sticky bar */
+  .sticky-bar{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));border:1px solid rgba(255,246,233,.25);border-radius:999px;padding:6px;gap:6px;box-shadow:0 18px 44px rgba(43,23,16,.4);grid-template-columns:1fr 1.3fr}
+  .sticky-bar a{min-height:54px;border-radius:999px;font-size:13px;letter-spacing:.04em;text-transform:none}
+  .player{width:calc(100vw - 20px);border-radius:20px;padding:18px}
+  .player-foot a{min-height:52px;padding:12px 18px;border:1px solid var(--rule-on-ink);border-radius:999px}
+  .contents-cell{min-height:64px}
+  .notfound-contents .contents-grid{gap:0}
+}
+@media(max-width:380px){
+  .masthead-actions .btn-small{padding:10px 12px;font-size:12px}
+  .poster-title{font-size:2.9rem}
+  .gallery-grid{gap:8px}
+  .sticky-bar a{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn:active,.poster-watch:active,.chip:active{transform:none}
+  .gallery-item img,.poster-photo img{transform:none}
+}
