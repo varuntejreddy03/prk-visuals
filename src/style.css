@@ -817,27 +817,29 @@ fieldset.field { border: 0; padding: 0; margin-left: 0; margin-right: 0; }
 .gallery-item:nth-child(3n+1) img{aspect-ratio:4/5}
 @media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr);gap:8px}}
 
-/* ——— F · Terracotta Poster — DM Serif + DM Sans ——— */
+/* ——— Logo palette — sampled from PRK logo PNG (white + cyan/blue chevron) ———
+   Logo: white wordmark, chevron gradient #56D5FB → #37B0E1 → #1E8FC9.
+   Navy ink is the ground the white logo sits on (masthead/footer/poster). */
 :root{
-  --paper:#FBF3E7; --paper-deep:#F3E3CF;
-  --ink:#2B1710; --ink-panel:#3A2015;
-  --muted-on-paper:#6E4A3A; --muted-on-ink:#E8CDB8;
-  --brand:#C2512F; --brand-bright:#E0704A; --brand-deep:#9E3E20;
-  --aqua:#F2C49B; --link-on-paper:#9E3E20;
-  --gold:#E8A87C; --gold-on-paper:#B34A26;
-  --rule-on-paper:rgba(43,23,16,.22); --rule-on-ink:rgba(251,243,231,.28);
+  --paper:#F7FBFD; --paper-deep:#E4F2F9;
+  --ink:#071826; --ink-panel:#0D2A3F;
+  --muted-on-paper:#425E6E; --muted-on-ink:#BCDCEC;
+  --brand:#37B0E1; --brand-bright:#56D5FB; --brand-deep:#1E8FC9;
+  --aqua:#7DD7EA; --link-on-paper:#0B5F8F;
+  --gold:#56D5FB; --gold-on-paper:#0B6FA8;
+  --rule-on-paper:rgba(7,24,38,.2); --rule-on-ink:rgba(255,255,255,.28);
   --serif:"DM Serif Display",Georgia,serif;
   --sans:"DM Sans Variable","DM Sans",system-ui,sans-serif;
-  --terra:#B84A2B; --terra-deep:#9E3E20; --cream:#FFF6E9;
+  --terra:#1470A8; --terra-deep:#0A3A57; --cream:#FFFFFF;
 }
 h1,h2,h3{font-weight:400}
-::selection{background:var(--terra);color:var(--cream)}
+::selection{background:var(--brand-bright);color:var(--ink)}
 :focus-visible{outline-color:var(--terra)}
 .masthead{background:var(--terra-deep)}
 .menu-overlay{background:var(--terra-deep)}
 .chapter-ink{background:var(--ink)}
 .manifesto,.process{background:var(--paper-deep)}
-.ticker{background:var(--terra);color:var(--cream);border-color:var(--terra-deep)}
+.ticker{background:linear-gradient(90deg,#1E8FC9,#37B0E1,#56D5FB);color:#06283D;border-color:var(--brand-deep)}
 .btn{border-radius:999px;text-transform:none;letter-spacing:.02em;font-size:16px;font-weight:700}
 .btn-ink{background:var(--terra);color:var(--cream);border-color:var(--terra)}
 .btn-ink:hover{background:var(--terra-deep);color:var(--cream)}
@@ -847,7 +849,7 @@ h1,h2,h3{font-weight:400}
 .btn-cream:hover{background:#fff;color:var(--terra-deep)}
 .chip{border-radius:999px}
 .chip.is-selected{background:var(--cream);color:var(--terra-deep);border-color:var(--cream)}
-.play-disc{box-shadow:0 0 0 2px var(--terra),0 0 0 7px rgba(43,23,16,.35);color:var(--terra-deep)}
+.play-disc{box-shadow:0 0 0 2px var(--terra),0 0 0 7px rgba(7,24,38,.35);color:var(--terra-deep)}
 .colophon{background:var(--terra-deep)}
 .sticky-bar{background:var(--terra-deep)}
 .sticky-bar .sticky-primary{background:var(--cream);color:var(--terra-deep)}
@@ -857,15 +859,15 @@ h1,h2,h3{font-weight:400}
 .index-row:hover{background:var(--paper-deep)}
 
 /* Poster hero */
-.poster{display:grid;grid-template-columns:1fr 1fr;padding:0;background:var(--terra);color:var(--cream);min-height:calc(100svh - 68px)}
+.poster{display:grid;grid-template-columns:1fr 1fr;padding:0;background:linear-gradient(140deg,#071826 0%,#0A3A57 55%,#1470A8 130%);color:var(--cream);min-height:calc(100svh - 68px)}
 .poster-copy{padding:clamp(36px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
-.poster-eyebrow{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#F6D9C4}
+.poster-eyebrow{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#A8E3FA}
 .poster-title{font-family:var(--serif);font-size:clamp(3.6rem,8.5vw,7.6rem);line-height:.98;text-transform:uppercase;margin:clamp(28px,4vw,52px) 0 26px;color:var(--cream)}
-.poster-sub{font-size:clamp(1.1rem,2vw,1.45rem);color:#FBE9D8}
+.poster-sub{font-size:clamp(1.1rem,2vw,1.45rem);color:#D9F1FC}
 .poster .cover-ctas{margin-top:36px}
-.poster-watch{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:14px 28px;border:1px solid rgba(255,246,233,.6);border-radius:999px;color:var(--cream);font-weight:700}
-.poster-watch:hover{background:rgba(255,246,233,.14)}
-.poster-contact{margin-top:44px;font-size:17px;line-height:1.7;color:#FBE9D8}
+.poster-watch{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:14px 28px;border:1px solid rgba(255,255,255,.6);border-radius:999px;color:var(--cream);font-weight:700}
+.poster-watch:hover{background:rgba(255,255,255,.14)}
+.poster-contact{margin-top:44px;font-size:17px;line-height:1.7;color:#D9F1FC}
 .poster-contact a:hover{text-decoration:underline}
 .poster-photo{margin:0;min-height:100%}
 .poster-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
@@ -881,7 +883,7 @@ h1,h2,h3{font-weight:400}
   .poster-watch{justify-content:center}
 }
 
-/* ——— Mobile-first polish + motion (GSAP) · F Terracotta kept ———
+/* ——— Mobile-first polish + motion (GSAP) · logo palette kept ———
    X-reference cues: pill buttons w/ press feedback, rounded cards,
    horizontal chip rails, floating bottom bar, staggered reveals. */
 html,body{overflow-x:hidden}
@@ -924,7 +926,7 @@ html,body{overflow-x:hidden}
   .poster-contact br{display:none}
   .poster-contents{flex-wrap:nowrap;overflow-x:auto;padding:14px 16px;gap:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .poster-contents::-webkit-scrollbar{display:none}
-  .poster-contents a{flex:none;padding:10px 16px;border:1px solid rgba(255,246,233,.45);border-radius:999px;min-height:44px}
+  .poster-contents a{flex:none;padding:10px 16px;border:1px solid rgba(255,255,255,.45);border-radius:999px;min-height:44px}
 
   /* Film cards */
   .film-plate{background:var(--ink-panel);border:1px solid var(--rule-on-ink);border-radius:24px;padding:12px 12px 20px}
@@ -937,11 +939,11 @@ html,body{overflow-x:hidden}
   .film-descriptor{margin-bottom:14px}
   .film-links{gap:10px}
   .film-links .watch-link{flex:1;justify-content:center;min-height:52px;padding:12px 14px;border-radius:999px;background:var(--cream);color:var(--terra-deep);text-decoration:none}
-  .film-links .film-page-link{background:transparent;color:var(--cream);border:1px solid rgba(255,246,233,.5)}
+  .film-links .film-page-link{background:transparent;color:var(--cream);border:1px solid rgba(255,255,255,.5)}
   .films-foot{margin-top:36px;padding-top:22px;gap:14px}
   .films-channel{font-size:11px}
   .films-cta{font-size:1.25rem}
-  .films-cta a{margin-top:8px;min-height:52px;padding:12px 22px;border:1px solid rgba(255,246,233,.5);border-radius:999px;text-decoration:none;color:var(--cream);justify-content:center}
+  .films-cta a{margin-top:8px;min-height:52px;padding:12px 22px;border:1px solid rgba(255,255,255,.5);border-radius:999px;text-decoration:none;color:var(--cream);justify-content:center}
 
   /* Gallery masonry-ish 2 col */
   .gallery-grid{grid-template-columns:1fr 1fr;gap:10px}
@@ -962,8 +964,8 @@ html,body{overflow-x:hidden}
   /* Services as cards */
   .index-rows{border-top:0}
   .index-rows::before{display:none}
-  .index-row{display:block;background:#fff8ee;border:1px solid var(--rule-on-paper);border-radius:22px;padding:22px 20px;margin-bottom:14px}
-  .index-row:hover{padding-left:20px;background:#fff8ee}
+  .index-row{display:block;background:#FFFFFF;border:1px solid var(--rule-on-paper);border-radius:22px;padding:22px 20px;margin-bottom:14px}
+  .index-row:hover{padding-left:20px;background:#FFFFFF}
   .index-num{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--terra);color:var(--cream);font-size:11px;margin-bottom:14px}
   .index-row h3{font-size:1.7rem;margin-bottom:8px}
   .index-copy p{font-size:15px}
@@ -985,14 +987,14 @@ html,body{overflow-x:hidden}
 
   /* Process cards 1 col */
   .process-grid{grid-template-columns:1fr;gap:14px;border-top:0;padding-top:0}
-  .process-grid li{background:#fff8ee;border:1px solid var(--rule-on-paper);border-radius:22px;padding:22px 20px;display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:start}
+  .process-grid li{background:#FFFFFF;border:1px solid var(--rule-on-paper);border-radius:22px;padding:22px 20px;display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:start}
   .process-num{font-size:2.4rem;margin:0;grid-row:span 2;color:var(--terra)}
   .process-grid h3{font-size:1.3rem;margin-bottom:4px}
   .process-grid p{font-size:15px}
 
   /* FAQ cards */
   .faq-list{border-top:0}
-  .faq-list details{background:#fff8ee;border:1px solid var(--rule-on-paper);border-radius:18px;margin-bottom:10px;padding:0 18px}
+  .faq-list details{background:#FFFFFF;border:1px solid var(--rule-on-paper);border-radius:18px;margin-bottom:10px;padding:0 18px}
   .faq-list summary{min-height:64px;font-size:1.15rem;padding:16px 0}
   .faq-list details p{padding:0 0 20px;font-size:15px}
 
@@ -1006,7 +1008,7 @@ html,body{overflow-x:hidden}
   .enquiry-form{background:var(--ink-panel);border:1px solid var(--rule-on-ink);border-radius:24px;padding:24px 18px;margin-top:8px}
   .form-title{font-size:1.6rem;margin-bottom:26px}
   .field{margin-bottom:24px}
-  .field input,.field textarea{background:rgba(251,243,231,.06);border:1px solid var(--rule-on-ink);border-radius:14px;padding:14px 16px;min-height:54px}
+  .field input,.field textarea{background:rgba(255,255,255,.06);border:1px solid var(--rule-on-ink);border-radius:14px;padding:14px 16px;min-height:54px}
   .field input:focus,.field textarea:focus{border:1px solid var(--terra);padding-bottom:14px}
   .chips{gap:8px}
   .chip{min-height:48px;padding:11px 16px;font-size:14px}
@@ -1024,7 +1026,7 @@ html,body{overflow-x:hidden}
   .colophon-base{flex-direction:column;align-items:flex-start;gap:8px}
 
   /* Floating pill sticky bar */
-  .sticky-bar{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));border:1px solid rgba(255,246,233,.25);border-radius:999px;padding:6px;gap:6px;box-shadow:0 18px 44px rgba(43,23,16,.4);grid-template-columns:1fr 1.3fr}
+  .sticky-bar{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px;gap:6px;box-shadow:0 18px 44px rgba(7,24,38,.4);grid-template-columns:1fr 1.3fr}
   .sticky-bar a{min-height:54px;border-radius:999px;font-size:13px;letter-spacing:.04em;text-transform:none}
   .player{width:calc(100vw - 20px);border-radius:20px;padding:18px}
   .player-foot a{min-height:52px;padding:12px 18px;border:1px solid var(--rule-on-ink);border-radius:999px}
