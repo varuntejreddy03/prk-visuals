@@ -1077,12 +1077,9 @@ function App() {
       gsap.from('.poster-sub, .poster .cover-ctas, .poster-meta', {
         y: 30, opacity: 0, duration: 0.95, stagger: 0.14, ease: 'power3.out', delay: 0.55,
       });
-      gsap.from('.poster-photo img', { scale: 1.16, duration: 1.8, ease: 'power2.out' });
-      /* Poster photo parallax on scroll */
-      gsap.to('.poster-photo img', {
-        yPercent: 10, ease: 'none',
-        scrollTrigger: { trigger: '.poster', start: 'top top', end: 'bottom top', scrub: true },
-      });
+      /* Hero photo stays put: no scale/parallax, so the crop and the
+         bride's face never drift under the copy while scrolling. */
+      gsap.from('.poster-photo img', { opacity: 0, duration: 1.1, ease: 'power2.out' });
       /* All section/page headings: letter-by-letter on scroll into view */
       gsap.utils.toArray<HTMLElement>(
         '.chapter-head h2, .chapter-head h1, .faq-head h1, .faq-head h2, .about-copy h2, .enquire-copy h1, .cta-band h2, .film-detail h2, .form-title',

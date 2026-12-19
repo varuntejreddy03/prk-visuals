@@ -1467,3 +1467,64 @@ body{background:#EEF4F7}
 }
 @media(max-width:380px){.poster-title{font-size:2.55rem}.masthead .btn-small{padding:9px 13px}}
 @media(prefers-reduced-motion:reduce){.masthead-inner,.brand img{transition:none}}
+
+/* ——— Fixed navbar (best-website pattern) + hero crop fix ———
+   Navbar: position:fixed, full-width, ONE constant height.
+   No floating pill, no shrink-on-scroll, no jump: body reserves
+   exactly --nav-h at the top, scrolled state changes shadow only.
+   Hero mobile: photo on top (natural crop, face clear), copy below
+   on navy — no text over the face, buttons one line, never wrap. */
+:root{--nav-h:64px}
+body{padding-top:var(--nav-h)}
+section[id],span.anchor-alias{scroll-margin-top:calc(var(--nav-h) + 16px)}
+.masthead{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  padding:0;pointer-events:auto;background:rgba(7,24,38,.97);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
+.masthead-inner{pointer-events:auto;height:100%;min-height:0;width:min(1320px,100% - 48px);
+  margin-inline:auto;padding:0;gap:20px;background:transparent;border:0;border-radius:0;
+  box-shadow:none;backdrop-filter:none;transition:none}
+.masthead.is-scrolled .masthead-inner{height:100%;min-height:0;background:transparent;
+  box-shadow:none}
+.masthead.is-scrolled{box-shadow:0 10px 30px -18px rgba(7,24,38,.8)}
+.brand img,.masthead.is-scrolled .brand img{height:32px;transition:none}
+.masthead .btn-small{white-space:nowrap}
+.menu-overlay{z-index:95;padding-top:calc(var(--nav-h) + 28px)}
+.poster{min-height:min(840px,calc(100svh - var(--nav-h) - 24px))}
+.poster-photo img{object-position:66% 30%}
+.poster .cover-ctas .btn,.poster-watch{white-space:nowrap;letter-spacing:.01em;text-transform:none}
+.poster .cover-ctas .btn{gap:8px}
+.poster .cover-ctas .btn svg{flex:none}
+
+@media(max-width:760px){
+  :root{--nav-h:56px}
+  .masthead{top:0;padding:0}
+  .masthead-inner{width:calc(100% - 32px);min-height:0;padding:0;gap:10px}
+  .masthead.is-scrolled .masthead-inner{min-height:0}
+  .brand img,.masthead.is-scrolled .brand img{height:27px}
+  .masthead .btn-small{min-height:38px;padding:8px 14px;font-size:12.5px}
+  .menu-button{width:40px;height:40px;min-height:40px;flex:none}
+  .menu-overlay{padding-top:calc(var(--nav-h) + 20px)}
+
+  /* Hero: photo block first, copy below — no overlay on the face */
+  .poster{display:flex;flex-direction:column;margin:0;border-radius:0;min-height:0}
+  .poster-photo{position:relative;inset:auto;order:-1;z-index:0;
+    height:auto;min-height:0;aspect-ratio:4/3;overflow:hidden}
+  .poster-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+  .poster::after{display:none}
+  .poster-copy{order:0;min-height:0;max-width:none;padding:24px 20px 20px}
+  .poster-eyebrow{font-size:10px;letter-spacing:.14em;padding:7px 12px;white-space:nowrap}
+  .poster-title{font-size:42px;line-height:1.04;margin:14px 0 10px}
+  .poster-sub{font-size:15px;line-height:1.6}
+  .poster .cover-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .poster .cover-ctas .btn,.poster-watch{width:100%;flex:none;justify-content:center;
+    min-height:50px;padding:12px 8px;font-size:14px;gap:7px}
+  .watch-disc{width:24px;height:24px}
+  .poster-meta{margin-top:16px;font-size:10px;letter-spacing:.13em;line-height:1.7}
+  .poster-contents{position:relative;left:auto;right:auto;bottom:auto;order:1;padding:10px 12px}
+}
+@media(max-width:360px){
+  .masthead .btn-small{padding:8px 11px;font-size:12px}
+  .poster-title{font-size:38px}
+  .poster .cover-ctas .btn,.poster-watch{font-size:13px;padding:12px 6px}
+}
