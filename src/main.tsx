@@ -1034,20 +1034,64 @@ function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (new URLSearchParams(window.location.search).has('noanim')) return;
     const ctx = gsap.context(() => {
-      /* Hero poster entrance */
-      gsap.from('.poster-eyebrow, .poster-sub, .poster .cover-ctas, .poster-contact', {
-        y: 26, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', delay: 0.15,
+      /* Letter-by-letter (SplitText-style, hand-rolled): wrap every
+         character of display headings in .char spans, preserving
+         <em>/<br> structure. aria-label keeps the real text readable. */
+      const splitLetters = (el: HTMLElement) => {
+        if (el.dataset.split) return [] as HTMLElement[];
+        el.dataset.split = '1';
+        el.setAttribute('aria-label', (el.textContent || '').replace(/\s+/g, ' ').trim());
+        const chars: HTMLElement[] = [];
+        const walk = (node: Node) => {
+          Array.from(node.childNodes).forEach((child) => {
+            if (child.nodeType === Node.TEXT_NODE) {
+              const frag = document.createDocumentFragment();
+              (child.textContent || '').split('').forEach((ch) => {
+                if (ch === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
+                const s = document.createElement('span');
+                s.className = 'char'; s.setAttribute('aria-hidden', 'true'); s.textContent = ch;
+                frag.appendChild(s); chars.push(s);
+              });
+              node.replaceChild(frag, child);
+            } else if (child.nodeType === Node.ELEMENT_NODE && (child as HTMLElement).tagName !== 'BR') {
+              walk(child);
+            }
+          });
+        };
+        walk(el);
+        return chars;
+      };
+      const letterIn = (el: HTMLElement, scroll: boolean, delay = 0) => {
+        const chars = splitLetters(el);
+        if (!chars.length) return;
+        gsap.from(chars, {
+          yPercent: 115, rotate: 5, opacity: 0, duration: 0.85,
+          stagger: 0.022, ease: 'power4.out', delay,
+          ...(scroll ? { scrollTrigger: { trigger: el, start: 'top 86%', once: true } } : {}),
+        });
+      };
+      /* Hero: title letters rise one by one, rest staggers after */
+      gsap.utils.toArray<HTMLElement>('.poster-title').forEach((el) => letterIn(el, false, 0.1));
+      gsap.from('.poster-eyebrow', { y: 18, opacity: 0, letterSpacing: '.45em', duration: 1, ease: 'power3.out' });
+      gsap.from('.poster-sub, .poster .cover-ctas, .poster-contact', {
+        y: 30, opacity: 0, duration: 0.95, stagger: 0.14, ease: 'power3.out', delay: 0.55,
       });
-      gsap.from('.poster-title', { y: 60, opacity: 0, duration: 1.1, ease: 'power3.out' });
-      gsap.from('.poster-photo img', { scale: 1.14, duration: 1.6, ease: 'power2.out' });
+      gsap.from('.poster-photo img', { scale: 1.16, duration: 1.8, ease: 'power2.out' });
       /* Poster photo parallax on scroll */
       gsap.to('.poster-photo img', {
         yPercent: 10, ease: 'none',
         scrollTrigger: { trigger: '.poster', start: 'top top', end: 'bottom top', scrub: true },
       });
-      /* Page heads */
-      gsap.from('.page-head h1, .faq-head h1, .enquire-copy h1', {
-        y: 44, opacity: 0, duration: 0.95, ease: 'power3.out',
+      /* All section/page headings: letter-by-letter on scroll into view */
+      gsap.utils.toArray<HTMLElement>(
+        '.chapter-head h2, .chapter-head h1, .faq-head h1, .faq-head h2, .about-copy h2, .enquire-copy h1, .cta-band h2, .film-detail h2, .form-title',
+      ).forEach((el) => letterIn(el, true));
+      /* Supporting text: soft rise */
+      gsap.utils.toArray<HTMLElement>('.chapter-note, .folio, .poster-contents a').forEach((el, i) => {
+        gsap.from(el, {
+          y: 20, opacity: 0, duration: 0.8, delay: (i % 6) * 0.05, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+        });
       });
       /* Section / card batch reveals */
       const batch = (sel: string, vars: gsap.TweenVars) => {
@@ -1058,7 +1102,7 @@ function App() {
           });
         });
       };
-      batch('.chapter-head, .manifesto blockquote, .drop-cap, .cta-band-inner, .combo-band, .services-note, .films-foot, .about-copy, .film-detail-grid > div, .other-film, .faq-list, .enquire-copy, .enquiry-form', { y: 36, opacity: 0, duration: 0.9, ease: 'power3.out' });
+      batch('.manifesto blockquote, .drop-cap, .combo-band, .services-note, .films-foot, .film-detail-grid > div, .other-film, .faq-list, .enquiry-form', { y: 36, opacity: 0, duration: 0.9, ease: 'power3.out' });
       batch('.film-plate', { y: 56, opacity: 0, scale: 0.985, duration: 1, ease: 'power3.out' });
       batch('.index-row', { x: -34, opacity: 0, duration: 0.8, ease: 'power3.out' });
       batch('.process-grid li', { y: 42, opacity: 0, duration: 0.85, ease: 'power3.out' });
