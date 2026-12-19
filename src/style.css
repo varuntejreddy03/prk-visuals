@@ -1179,3 +1179,200 @@ html,body{overflow-x:hidden}
   .enquiry-form{padding:36px}
   .film-plate{padding:16px 16px 24px}
 }
+
+/* ——— Calm scale pass: de-zoom mobile, restrained logo palette ———
+   Logo navy/white primary, cyan only as accent. Flat buttons,
+   smaller type + spacing scale on every page. Letter animation kept. */
+:root{
+  --paper:#FAFCFD; --paper-deep:#EEF4F7;
+  --ink:#071826; --ink-panel:#0C2B40;
+  --muted-on-paper:#546B78; --muted-on-ink:#A9C3D2;
+  --terra:#0A3A57; --terra-deep:#071826;
+  --rule-on-paper:#DCE7ED; --rule-on-ink:rgba(255,255,255,.16);
+}
+body{font-size:16px;line-height:1.65}
+.chapter-ink .chapter-head h2 em,.enquire-copy h2 em,.cta-band h2 em,
+.chapter-ink .chapter-head h1 em,.enquire-copy h1 em{color:#7DD7EA}
+.chapter-head h2 em,.faq-head h2 em,.about-copy h2 em,
+.chapter-head h1 em,.faq-head h1 em{color:#1470A8}
+.ticker{background:var(--ink);color:#EAF4F9;border-color:var(--ink)}
+.poster{background:var(--ink)}
+.poster-contents{background:#0C2B40}
+.masthead,.menu-overlay,.colophon{background:var(--ink)}
+
+/* Buttons: flat, 48px, 12px radius, no gradient/shine */
+.btn,.poster-watch,.index-link,.film-links .watch-link,.services-all{
+  min-height:48px;padding:12px 24px;border-radius:12px;
+  font-size:14.5px;font-weight:700;letter-spacing:.01em;text-transform:none;
+  box-shadow:0 1px 2px rgba(7,24,38,.12);overflow:visible;
+}
+.btn::before,.poster-watch::before,.index-link::before,.film-links .watch-link::before{display:none}
+.btn:hover,.poster-watch:hover{transform:none;box-shadow:0 4px 14px -6px rgba(7,24,38,.35)}
+.btn:active,.poster-watch:active{transform:scale(.98)}
+.btn-ink,.btn-cream{background:var(--terra);color:#fff;border:1px solid var(--terra)}
+.btn-ink:hover,.btn-cream:hover{background:#0E4A6E;color:#fff}
+.chapter-ink .btn-ink,.poster .btn-cream,.cta-band .btn-cream,.enquiry-form .btn-ink{
+  background:#fff;color:var(--ink);border-color:#fff}
+.chapter-ink .btn-ink:hover,.poster .btn-cream:hover,.cta-band .btn-cream:hover,.enquiry-form .btn-ink:hover{background:#DFF3FC;color:var(--ink)}
+.btn-paper{background:#fff;color:var(--ink);border:1px solid #fff;box-shadow:0 1px 2px rgba(7,24,38,.2)}
+.btn-paper:hover{background:#DFF3FC;color:var(--ink)}
+.btn-small{min-height:40px;padding:8px 16px;font-size:13.5px;border-radius:10px}
+.poster-watch{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:none;box-shadow:none}
+.poster-watch:hover{background:rgba(255,255,255,.1)}
+.chip{border-radius:10px;min-height:44px;padding:10px 16px;font-size:14px;box-shadow:none}
+.chip:hover{transform:none}
+.chip.is-selected{background:#fff;color:var(--ink);border-color:#fff;box-shadow:none}
+.play-disc{width:56px;height:56px;background:#fff;color:var(--terra);box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
+.film-frame:hover .play-disc{transform:scale(1.06)}
+.index-num{background:var(--paper-deep);color:var(--terra);box-shadow:none}
+.process-num{color:#1470A8}
+.sticky-bar{box-shadow:0 12px 32px -10px rgba(7,24,38,.5)}
+.sticky-bar .sticky-primary{background:#fff;color:var(--ink)}
+
+/* Cards: flat, 16px radius, hairline border */
+.index-row,.process-grid li,.faq-list details,.combo-band{
+  background:#fff;border:1px solid var(--rule-on-paper);border-radius:16px;
+  box-shadow:0 1px 3px rgba(7,24,38,.05)}
+.index-row::before,.process-grid li::before,.combo-band::before{display:none}
+@media(hover:hover){
+  .index-row:hover,.process-grid li:hover,.faq-list details:hover{
+    transform:none;box-shadow:0 8px 24px -14px rgba(7,24,38,.25)}}
+.film-plate{background:#0C2B40;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:none}
+.gallery-item{border-radius:12px;box-shadow:none}
+.gallery-item img{transform:none}
+.plate-mat{background:#fff;border:1px solid var(--rule-on-paper);border-radius:16px;padding:8px;box-shadow:0 1px 3px rgba(7,24,38,.06)}
+.plate-mat img{border-radius:10px}
+.enquiry-form{background:#0C2B40;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:none}
+.poster-photo img{transform:none}
+
+@media(max-width:760px){
+  :root{--shell:calc(100% - 40px)}
+  body{font-size:15px;line-height:1.6}
+  .chapter{padding:44px 0}
+  .folio{font-size:10px;letter-spacing:.18em;margin-bottom:20px;padding-bottom:10px}
+  .chapter-head{margin-bottom:24px;gap:8px}
+  .chapter-head h2,.chapter-head h1,.faq-head h1,.faq-head h2,.about-copy h2,.enquire-copy h1,.enquire-copy h2,.cta-band h2{
+    font-size:30px;line-height:1.12;letter-spacing:0}
+  .chapter-note{font-size:14.5px}
+  .page-head .chapter-head{margin-bottom:24px}
+
+  .masthead-inner{min-height:54px}
+  .brand img{height:26px}
+  .masthead-actions .btn-small{min-height:38px;padding:8px 14px;font-size:13px}
+  .menu-button{min-height:40px;font-size:11px}
+  .menu-overlay{padding-top:72px}
+  .menu-label{font-size:26px}
+  .menu-overlay nav>a{padding:12px 0}
+
+  .poster-photo{height:36svh;min-height:250px;border-radius:0}
+  .poster-photo img{object-position:50% 22%}
+  .poster-copy{padding:24px 20px 4px}
+  .poster-eyebrow{font-size:10.5px;letter-spacing:.2em}
+  .poster-title{font-size:38px;line-height:1.05;margin:12px 0 10px}
+  .poster-sub{font-size:15px}
+  .poster .cover-ctas{flex-direction:row;gap:10px;margin-top:20px}
+  .poster .cover-ctas .btn,.poster-watch{flex:1;width:auto;min-height:48px;font-size:14.5px;padding:12px 10px}
+  .poster-contact{margin-top:18px;font-size:14px;gap:2px 16px}
+  .poster-contents{padding:12px 16px}
+  .poster-contents a{min-height:38px;padding:8px 14px;border-radius:10px;font-size:14px}
+
+  .ticker{padding:10px 0}
+  .ticker-item{font-size:15px;gap:16px;padding-right:16px}
+
+  .film-plate{border-radius:16px;padding:10px 10px 16px}
+  .film-plate + .film-plate{margin-top:16px}
+  .film-frame{border-radius:12px;aspect-ratio:16/9.4}
+  .film-frame img{border-radius:12px}
+  .play-disc{width:48px;height:48px}
+  .film-caption{margin-top:14px;padding:0 4px}
+  .film-caption h3{font-size:21px;margin:6px 0 4px}
+  .film-descriptor{font-size:14px;margin-bottom:12px}
+  .film-links{gap:8px}
+  .film-links .watch-link{flex:1;min-height:44px;padding:10px 12px;border-radius:10px;
+    background:#fff;color:var(--ink);font-size:14px;font-weight:700;box-shadow:none;text-decoration:none}
+  .film-links .film-page-link{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .films-foot{margin-top:24px;padding-top:18px}
+  .films-cta{font-size:17px}
+  .films-cta a{min-height:44px;padding:10px 18px;border-radius:10px;font-size:13px}
+  .film-detail h2{font-size:24px;margin:14px 0 16px}
+  .film-detail-actions{margin-top:20px;gap:10px}
+  .other-film{margin-top:36px}
+
+  .gallery-grid{gap:8px}
+  .gallery-item{border-radius:12px}
+
+  .chapter-numeral{font-size:44px}
+  .manifesto blockquote{font-size:21px;line-height:1.35;margin:12px 0 18px}
+  .drop-cap{font-size:15px}
+
+  .index-row{border-radius:16px;padding:18px;margin-bottom:10px}
+  .index-row:hover{padding-left:18px}
+  .index-num{padding:4px 10px;border-radius:8px;font-size:10.5px;margin-bottom:10px}
+  .index-row h3{font-size:21px;margin-bottom:6px}
+  .index-copy p,.index-row p{font-size:14.5px}
+  .index-detail{margin-top:8px;font-size:14px}
+  .index-link{margin-top:14px;width:auto;min-height:44px;padding:10px 20px;border-radius:10px;
+    background:var(--terra);color:#fff;font-size:14px;box-shadow:none}
+  .services-note{margin-top:18px;font-size:10.5px}
+  .services-all{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--terra);color:var(--terra);font-size:14px}
+  .combo-band{border-radius:16px;padding:20px 18px;margin-top:20px;background:var(--paper-deep)}
+  .combo-actions{margin-top:16px}
+  .combo-actions .btn{width:100%}
+
+  .about-copy{margin-top:24px}
+  .about-copy .lede{font-size:16.5px;margin:14px 0 10px}
+  .signature{font-size:20px;margin:20px 0 14px}
+  .plate figcaption{font-size:10px;padding-top:10px}
+
+  .process-grid{gap:10px}
+  .process-grid li{border-radius:16px;padding:16px 18px;grid-template-columns:40px 1fr;column-gap:12px}
+  .process-num{font-size:26px}
+  .process-grid h3{font-size:17px}
+  .process-grid p{font-size:14px}
+
+  .faq-list details{border-radius:14px;margin-bottom:8px;padding:0 16px}
+  .faq-list summary{min-height:54px;font-size:16.5px;padding:14px 0}
+  .faq-list details p{padding:0 0 16px;font-size:14.5px}
+  .faq-note{margin-top:18px;font-size:14.5px}
+
+  .cta-band-actions{margin-top:22px;gap:6px}
+  .cta-band-actions .btn{width:100%}
+  .cta-band-note{font-size:14.5px}
+
+  .enquire-copy .lede{font-size:15.5px;margin:14px 0 20px}
+  .contact-rows a{padding:13px 0}
+  .contact-value{font-size:19px}
+  .enquire-steps{margin-top:22px;font-size:10px;line-height:1.8}
+  .enquiry-form{border-radius:16px;padding:20px 16px}
+  .form-title{font-size:21px;margin-bottom:20px;padding-bottom:12px}
+  .field{margin-bottom:18px}
+  .field label,.field legend{font-size:10.5px;margin-bottom:8px}
+  .field input,.field textarea{border-radius:10px;padding:12px 14px;min-height:50px;font-size:15px}
+  .field input:focus,.field textarea:focus{border-color:#56D5FB;padding-bottom:12px}
+  .chip{min-height:42px;padding:9px 14px;font-size:13.5px}
+  .message-preview{border-radius:12px;padding:14px}
+  .btn-submit{min-height:50px;font-size:15px}
+  .form-trust{font-size:12.5px}
+
+  .colophon{padding-bottom:108px}
+  .colophon .shell{padding-top:36px}
+  .colophon-top{margin-bottom:24px;gap:14px}
+  .colophon-top img{height:44px}
+  .colophon-tagline{font-size:22px}
+  .colophon-grid{gap:22px;padding-top:22px}
+  .colophon-grid a{min-height:40px;font-size:14.5px}
+  .colophon-base{margin-top:28px;padding-top:16px;font-size:10px}
+
+  .sticky-bar{left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));
+    border-radius:16px;padding:5px;gap:5px;background:rgba(7,24,38,.96)}
+  .sticky-bar a{min-height:46px;border-radius:12px;font-size:13.5px;letter-spacing:0}
+  .contents-cell{min-height:52px;padding:12px 32px 12px 0}
+  .contents-label{font-size:19px}
+  .player{border-radius:16px;padding:16px}
+  .player-foot a{min-height:44px;border-radius:10px;padding:10px 16px}
+}
+@media(max-width:380px){
+  .poster-title{font-size:34px}
+  .chapter-head h2,.chapter-head h1,.faq-head h1,.about-copy h2,.enquire-copy h1,.cta-band h2{font-size:27px}
+  .masthead-actions .btn-small{padding:8px 11px;font-size:12.5px}
+}
