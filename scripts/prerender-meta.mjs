@@ -21,19 +21,19 @@ const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 
 const ROUTES = [
   {
-    path: '/films',
-    title: 'Wedding Films | PRK Visuals',
-    description: 'Watch selected wedding films by PRK Visuals — Karishma & Ali Baig’s teaser and Rajashekar & Yuvasri’s highlights. Then check your date.',
+    path: '/weddings',
+    title: 'Weddings | PRK Visuals',
+    description: 'Watch selected weddings by PRK Visuals — Karishma & Ali Baig’s teaser and Rajashekar & Yuvasri’s highlights. Then check your date.',
     image: '/media/film-two.webp',
   },
   {
-    path: '/films/karishma-ali-baig',
+    path: '/weddings/karishma-ali-baig',
     title: 'Karishma & Ali Baig — Wedding Teaser | PRK Visuals',
     description: 'A Beautiful Beginning — watch Karishma & Ali Baig’s wedding teaser by PRK Visuals, then check your date.',
     image: '/media/film-one.webp',
   },
   {
-    path: '/films/rajashekar-yuvasri',
+    path: '/weddings/rajashekar-yuvasri',
     title: 'Rajashekar & Yuvasri — Wedding Highlights | PRK Visuals',
     description: 'The wedding day, in highlights — watch Rajashekar & Yuvasri’s wedding film by PRK Visuals, then check your date.',
     image: '/media/film-two.webp',
@@ -69,7 +69,7 @@ const ROUTES = [
 const NOT_FOUND = {
   path: '/404',
   title: 'Page Not Found | PRK Visuals',
-  description: 'This page isn’t in the issue. Browse the films, services and enquiry pages of PRK Visuals — wedding films & photography.',
+  description: 'This page isn’t in the issue. Browse the weddings, services and enquiry pages of PRK Visuals — wedding films & photography.',
   image: '/media/hero.webp',
   noindex: true,
 };

@@ -1,3 +1,7 @@
 {
+  "redirects": [
+    { "source": "/films", "destination": "/weddings", "permanent": true },
+    { "source": "/films/:slug", "destination": "/weddings/:slug", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

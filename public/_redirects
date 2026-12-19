@@ -1,1 +1,3 @@
+/films  /weddings  301
+/films/*  /weddings/:splat  301
 /*    /index.html   200

@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
    PRK VISUALS — "ISSUE No. 01 · The Wedding Issue"
    Multi-page edition. Ivory magazine cover + contents
    index opening into dark cinema chapters.
-   Routes: / · /films · /films/:slug · /services ·
+   Routes: / · /weddings · /weddings/:slug (legacy /films redirects) · /services ·
    /about · /faq · /contact (+ branded 404).
    Routing is a small History-API router (no dependency);
    scripts/prerender-meta.mjs writes a static copy of
@@ -60,14 +60,14 @@ const serviceOptions = ['Film & photography', 'Wedding film', 'Wedding photograp
 const functionOptions = ['Haldi', 'Mehndi', 'Sangeet', 'Wedding', 'Reception', 'Other'] as const;
 
 const chapters = [
-  { n: '01', href: '/films', label: 'Films' },
+  { n: '01', href: '/weddings', label: 'Weddings' },
   { n: '02', href: '/services', label: 'Services' },
   { n: '03', href: '/about', label: 'About' },
   { n: '05', href: '/faq', label: 'FAQ' },
 ] as const;
 
 const contents = [
-  { n: '01', href: '/films', label: 'The Films', note: 'Selected work' },
+  { n: '01', href: '/weddings', label: 'Weddings', note: 'Selected work' },
   { n: '02', href: '/services', label: 'Services', note: 'Film & photography' },
   { n: '03', href: '/about', label: 'About', note: 'Behind the lens' },
   { n: '04', href: '/about#process', label: 'Process', note: 'How it works' },
@@ -82,20 +82,20 @@ type PageMeta = { title: string; description: string; image: string };
 const ROUTE_META: Record<string, PageMeta> = {
   '/': {
     title: 'PRK Visuals | Wedding Films & Photography',
-    description: 'PRK Visuals films weddings as they unfold — teasers, highlights and photography. Watch selected films and check your date.',
+    description: 'PRK Visuals films weddings as they unfold — teasers, highlights and photography. Watch selected weddings and check your date.',
     image: '/media/hero.webp',
   },
-  '/films': {
-    title: 'Wedding Films | PRK Visuals',
-    description: 'Watch selected wedding films by PRK Visuals — Karishma & Ali Baig’s teaser and Rajashekar & Yuvasri’s highlights. Then check your date.',
+  '/weddings': {
+    title: 'Weddings | PRK Visuals',
+    description: 'Watch selected weddings by PRK Visuals — Karishma & Ali Baig’s teaser and Rajashekar & Yuvasri’s highlights. Then check your date.',
     image: '/media/film-two.webp',
   },
-  '/films/karishma-ali-baig': {
+  '/weddings/karishma-ali-baig': {
     title: 'Karishma & Ali Baig — Wedding Teaser | PRK Visuals',
     description: 'A Beautiful Beginning — watch Karishma & Ali Baig’s wedding teaser by PRK Visuals, then check your date.',
     image: '/media/film-one.webp',
   },
-  '/films/rajashekar-yuvasri': {
+  '/weddings/rajashekar-yuvasri': {
     title: 'Rajashekar & Yuvasri — Wedding Highlights | PRK Visuals',
     description: 'The wedding day, in highlights — watch Rajashekar & Yuvasri’s wedding film by PRK Visuals, then check your date.',
     image: '/media/film-two.webp',
@@ -123,13 +123,14 @@ const ROUTE_META: Record<string, PageMeta> = {
 };
 const NOT_FOUND_META: PageMeta = {
   title: 'Page Not Found | PRK Visuals',
-  description: 'This page isn’t in the issue. Browse the films, services and enquiry pages of PRK Visuals — wedding films & photography.',
+  description: 'This page isn’t in the issue. Browse the weddings, services and enquiry pages of PRK Visuals — wedding films & photography.',
   image: '/media/hero.webp',
 };
 
 /* Old single-page hash links → their new pages. */
 const HASH_ROUTES: Record<string, string> = {
-  '#films': '/films',
+  '#films': '/weddings',
+  '#weddings': '/weddings',
   '#services': '/services',
   '#about': '/about',
   '#process': '/about#process',
@@ -157,6 +158,11 @@ function readRoute(): Route {
 /** On first load, map an old hash link (/#films etc.) to its page. */
 function initialRoute(): Route {
   const { hash, search } = window.location;
+  /* Legacy /films links → /weddings (also redirected in vercel.json). */
+  const legacy = normalizePath(window.location.pathname);
+  if (legacy === '/films' || legacy.startsWith('/films/')) {
+    window.history.replaceState(null, '', legacy.replace(/^\/films/, '/weddings') + search + hash);
+  }
   const target = HASH_ROUTES[hash];
   if (target) {
     const url = new URL(target, window.location.origin);
@@ -243,9 +249,9 @@ function FilmDialog({ film, children }: { film: FilmEntry; children: React.React
               <p className="folio-label aqua">{film.plate} · {film.kind}</p>
               <Dialog.Title>{film.title}</Dialog.Title>
             </div>
-            <Dialog.Close className="icon-button" aria-label="Close film"><X size={22} /></Dialog.Close>
+            <Dialog.Close className="icon-button" aria-label="Close wedding"><X size={22} /></Dialog.Close>
           </header>
-          <Dialog.Description className="sr-only">Watch the selected PRK Visuals film, or open it on YouTube.</Dialog.Description>
+          <Dialog.Description className="sr-only">Watch the selected PRK Visuals wedding, or open it on YouTube.</Dialog.Description>
           {open && (
             <iframe
               title={`${film.title} — ${film.kind}`}
@@ -275,22 +281,22 @@ function FilmPlate({ film, offset = false, hero = false }: { film: FilmEntry; of
   return (
     <article className={`film-plate reveal${offset ? ' is-offset' : ''}${hero ? ' is-hero' : ''}`}>
       <FilmDialog film={film}>
-        <button type="button" className={`film-frame${film.cover === 'film-two.webp' ? ' is-letterboxed' : ''}`} aria-label={`Play film — ${film.title}, ${film.kind.toLowerCase()}`}>
+        <button type="button" className={`film-frame${film.cover === 'film-two.webp' ? ' is-letterboxed' : ''}`} aria-label={`Play wedding — ${film.title}, ${film.kind.toLowerCase()}`}>
           <img src={MEDIA + film.cover} width="1280" height="720" alt="" loading="lazy" />
           <span className="play-disc" aria-hidden="true"><Play size={24} fill="currentColor" /></span>
         </button>
       </FilmDialog>
       <div className="film-caption">
         <p className="folio-label aqua">{film.plate} · {film.kind}</p>
-        <h3>{hero ? <>{film.title}</> : <a href={`/films/${film.slug}`}>{film.title}</a>}</h3>
+        <h3>{hero ? <>{film.title}</> : <a href={`/weddings/${film.slug}`}>{film.title}</a>}</h3>
         <p className="film-descriptor">{film.descriptor}</p>
         <div className="film-links">
           <FilmDialog film={film}>
-            <button type="button" className="watch-link"><Chevron size={12} /> Watch film</button>
+            <button type="button" className="watch-link"><Chevron size={12} /> Watch wedding</button>
           </FilmDialog>
           {!hero && (
-            <a href={`/films/${film.slug}`} className="watch-link film-page-link">
-              Film page <ArrowRight size={14} />
+            <a href={`/weddings/${film.slug}`} className="watch-link film-page-link">
+              Wedding page <ArrowRight size={14} />
             </a>
           )}
         </div>
@@ -303,10 +309,10 @@ function FilmsFoot({ variant }: { variant: 'home' | 'films' }) {
   return (
     <div className="films-foot reveal">
       <a href={channel} target="_blank" rel="noreferrer" className="films-channel">
-        <Chevron size={13} /> More films on YouTube — @prkvisuals ↗
+        <Chevron size={13} /> More weddings on YouTube — @prkvisuals ↗
       </a>
       {variant === 'home' ? (
-        <p className="films-cta">The full chapter <a href="/films">All films <ArrowRight size={15} /></a></p>
+        <p className="films-cta">The full chapter <a href="/weddings">All weddings <ArrowRight size={15} /></a></p>
       ) : (
         <p className="films-cta">Like what you see? <a href="/contact">Check your date <ArrowRight size={15} /></a></p>
       )}
@@ -348,7 +354,7 @@ function Cover() {
         <div className="cover-ctas">
           <a className="btn btn-cream" href="/contact">Book your date <ArrowRight size={16} /></a>
           <FilmDialog film={films[1]}>
-            <button type="button" className="poster-watch"><span className="watch-disc"><Play size={13} fill="currentColor" /></span> Watch a film</button>
+            <button type="button" className="poster-watch"><span className="watch-disc"><Play size={13} fill="currentColor" /></span> Watch a wedding</button>
           </FilmDialog>
         </div>
         <p className="poster-meta">Weddings <span aria-hidden="true">·</span> Receptions <span aria-hidden="true">·</span> Teasers <span aria-hidden="true">·</span> Highlights</p>
@@ -368,11 +374,11 @@ function Cover() {
 /** Chapter 01 on the cover: featured films preview. */
 function FilmsPreview() {
   return (
-    <section id="films" className="chapter chapter-ink films" aria-labelledby="films-title">
+    <section id="weddings" className="chapter chapter-ink films" aria-labelledby="weddings-title">
       <div className="shell">
-        <Folio chapter="01" name="The Films" dark />
+        <Folio chapter="01" name="Weddings" dark />
         <div className="chapter-head reveal">
-          <h2 id="films-title">Selected <em>films.</em></h2>
+          <h2 id="weddings-title">Selected <em>weddings.</em></h2>
           <p className="chapter-note">Two weddings, two very different days.<br />Press play — then imagine yours.</p>
         </div>
         {films.map((film, i) => (
@@ -556,7 +562,7 @@ function FaqSection() {
               ['How do we check if our date is available?', 'Send your date and city on WhatsApp, by email, or through the enquiry form. We’ll confirm availability and talk through what you’d like covered.'],
               ['What should we share in the enquiry?', 'Your wedding date, venue or city, and which functions you’d like covered — haldi, wedding, reception, or all of them. Rough details are fine; everything else can be decided together.'],
               ['Can we book film and photography together?', 'Yes — choose “Film & photography” in the enquiry, or tell us if you only need one of them.'],
-              ['Where can we watch more of your work?', 'On our YouTube channel, @prkvisuals. The two films in Chapter 01 are a good place to start.'],
+              ['Where can we watch more of your work?', 'On our YouTube channel, @prkvisuals. The two weddings in Chapter 01 are a good place to start.'],
               ['How do we reach you quickly?', `Call or WhatsApp ${phoneDisplay}, or email ${email}.`],
             ].map(([q, a], i) => (
               <details key={q} open={i === 0}>
@@ -733,11 +739,11 @@ function EnquirySection({
 function FilmsPage() {
   return (
     <>
-      <section id="films" className="chapter chapter-ink films page-films" aria-labelledby="films-page-title">
+      <section id="weddings" className="chapter chapter-ink films page-films" aria-labelledby="weddings-page-title">
         <div className="shell">
           <PageHeader
-            chapter="01" name="The Films" dark
-            title={<span id="films-page-title">Selected <em>films.</em></span>}
+            chapter="01" name="Weddings" dark
+            title={<span id="weddings-page-title">Selected <em>weddings.</em></span>}
             note={<>Two weddings, two very different days.<br />Press play — then imagine yours.</>}
           />
           {films.map((film, i) => (
@@ -763,7 +769,7 @@ function FilmPage({ film }: { film: FilmEntry }) {
           <PageHeader
             chapter="01" name={`${film.plate} · ${film.kind}`} dark
             title={<span id="film-page-title">{first} <em>&amp; {second}.</em></span>}
-            note={<>{film.descriptor}<br /><a href="/films" className="page-head-back">← All films</a></>}
+            note={<>{film.descriptor}<br /><a href="/weddings" className="page-head-back">← All weddings</a></>}
           />
           <FilmPlate film={film} hero />
         </div>
@@ -772,7 +778,7 @@ function FilmPage({ film }: { film: FilmEntry }) {
       <section className="chapter film-detail" aria-labelledby="film-detail-title">
         <div className="shell film-detail-grid">
           <div className="reveal">
-            <p className="folio-label">About this film</p>
+            <p className="folio-label">About this wedding</p>
             <h2 id="film-detail-title">{film.descriptor}</h2>
             <p className="film-detail-copy">
               {film.kind === 'Wedding teaser'
@@ -790,18 +796,18 @@ function FilmPage({ film }: { film: FilmEntry }) {
               </a>
             </div>
           </div>
-          <aside className="other-film reveal" aria-label="The other film">
+          <aside className="other-film reveal" aria-label="The other wedding">
             <p className="folio-label">Also in Chapter 01</p>
-            <a href={`/films/${other.slug}`} className="other-film-plate">
+            <a href={`/weddings/${other.slug}`} className="other-film-plate">
               <span className="other-film-mat">
                 <img src={MEDIA + other.cover} width="1280" height="720" alt="" loading="lazy" />
               </span>
               <span className="folio-label other-film-kind">{other.plate} · {other.kind}</span>
               <span className="other-film-title">{other.title}</span>
-              <span className="other-film-link">Watch this film <ArrowRight size={14} /></span>
+              <span className="other-film-link">Watch this wedding <ArrowRight size={14} /></span>
             </a>
             <a href={channel} target="_blank" rel="noreferrer" className="text-link">
-              <Chevron size={13} /> More films on YouTube — @prkvisuals ↗
+              <Chevron size={13} /> More weddings on YouTube — @prkvisuals ↗
             </a>
           </aside>
         </div>
@@ -1241,7 +1247,7 @@ function App() {
             <EnquiryCta />
           </>
         );
-      case '/films':
+      case '/weddings':
         return <FilmsPage />;
       case '/services':
         return <ServicesPage />;
@@ -1264,7 +1270,7 @@ function App() {
           />
         );
       default: {
-        const film = films.find((f) => route.path === `/films/${f.slug}`);
+        const film = films.find((f) => route.path === `/weddings/${f.slug}`);
         return film ? <FilmPage film={film} /> : <NotFoundPage />;
       }
     }
