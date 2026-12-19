@@ -39,6 +39,12 @@ const ROUTES = [
     image: '/media/film-two.webp',
   },
   {
+    path: '/gallery',
+    title: 'Gallery — Real Frames | PRK Visuals',
+    description: 'Real frames by PRK Visuals — wedding portraits, rituals, family and the small moments between the big ones. Tap any photograph to enlarge.',
+    image: '/media/gallery/prk-04.webp',
+  },
+  {
     path: '/services',
     title: 'Services — Wedding Films & Photography | PRK Visuals',
     description: 'Wedding films, wedding photography, teasers and highlights by PRK Visuals. Tell us which moments you want covered and check your date.',

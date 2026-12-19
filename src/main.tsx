@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
    PRK VISUALS — "ISSUE No. 01 · The Wedding Issue"
    Multi-page edition. Ivory magazine cover + contents
    index opening into dark cinema chapters.
-   Routes: / · /weddings · /weddings/:slug (legacy /films redirects) · /services ·
+   Routes: / · /weddings · /weddings/:slug (legacy /films redirects) · /gallery · /services ·
    /about · /faq · /contact (+ branded 404).
    Routing is a small History-API router (no dependency);
    scripts/prerender-meta.mjs writes a static copy of
@@ -61,18 +61,20 @@ const functionOptions = ['Haldi', 'Mehndi', 'Sangeet', 'Wedding', 'Reception', '
 
 const chapters = [
   { n: '01', href: '/weddings', label: 'Weddings' },
-  { n: '02', href: '/services', label: 'Services' },
-  { n: '03', href: '/about', label: 'About' },
-  { n: '05', href: '/faq', label: 'FAQ' },
+  { n: '02', href: '/gallery', label: 'Gallery' },
+  { n: '03', href: '/services', label: 'Services' },
+  { n: '04', href: '/about', label: 'About' },
+  { n: '06', href: '/faq', label: 'FAQ' },
 ] as const;
 
 const contents = [
   { n: '01', href: '/weddings', label: 'Weddings', note: 'Selected work' },
-  { n: '02', href: '/services', label: 'Services', note: 'Film & photography' },
-  { n: '03', href: '/about', label: 'About', note: 'Behind the lens' },
-  { n: '04', href: '/about#process', label: 'Process', note: 'How it works' },
-  { n: '05', href: '/faq', label: 'Questions', note: 'Good to know' },
-  { n: '06', href: '/contact', label: 'Enquiry', note: 'Check your date' },
+  { n: '02', href: '/gallery', label: 'Gallery', note: 'Real frames' },
+  { n: '03', href: '/services', label: 'Services', note: 'Film & photography' },
+  { n: '04', href: '/about', label: 'About', note: 'Behind the lens' },
+  { n: '05', href: '/about#process', label: 'Process', note: 'How it works' },
+  { n: '06', href: '/faq', label: 'Questions', note: 'Good to know' },
+  { n: '07', href: '/contact', label: 'Enquiry', note: 'Check your date' },
 ] as const;
 
 /* Per-page title / description / social image.
@@ -99,6 +101,11 @@ const ROUTE_META: Record<string, PageMeta> = {
     title: 'Rajashekar & Yuvasri — Wedding Highlights | PRK Visuals',
     description: 'The wedding day, in highlights — watch Rajashekar & Yuvasri’s wedding film by PRK Visuals, then check your date.',
     image: '/media/film-two.webp',
+  },
+  '/gallery': {
+    title: 'Gallery — Real Frames | PRK Visuals',
+    description: 'Real frames by PRK Visuals — wedding portraits, rituals, family and the small moments between the big ones. Tap any photograph to enlarge.',
+    image: '/media/gallery/prk-04.webp',
   },
   '/services': {
     title: 'Services — Wedding Films & Photography | PRK Visuals',
@@ -130,6 +137,7 @@ const NOT_FOUND_META: PageMeta = {
 /* Old single-page hash links → their new pages. */
 const HASH_ROUTES: Record<string, string> = {
   '#films': '/weddings',
+  '#gallery': '/gallery',
   '#weddings': '/weddings',
   '#services': '/services',
   '#about': '/about',
@@ -441,7 +449,7 @@ function GalleryPreview(){
  return <section id="gallery" className="chapter gallery">
  <div className="shell">
  <Folio chapter="02" name="Gallery" />
- <div className="chapter-head reveal"><h2>Real <em>frames.</em></h2><p className="chapter-note">Weddings, family and the small moments<br/>between the big ones. Tap any frame.</p></div>
+ <div className="chapter-head reveal"><h2>Real <em>frames.</em></h2><p className="chapter-note">Weddings, family and the small moments<br/>between the big ones. Tap any frame.<br/><a href="/gallery" className="gallery-open-link">Open full gallery <ArrowRight size={14} /></a></p></div>
  </div>
  <div className="frames-marquee" aria-label="PRK Visuals wedding photographs, scrolling gallery">
   {rows.map((row,r)=>(
@@ -893,6 +901,142 @@ function FilmPage({ film }: { film: FilmEntry }) {
   );
 }
 
+
+/* ——— Gallery page: all 17 client photographs, masonry + lightbox.
+   Touch / hover a frame and its caption text starts moving
+   (marquee strip + caption rise); tap again / click to enlarge. ——— */
+const galleryDims: Array<[number, number]> = [
+  [1600,971],[1173,1600],[1200,1600],[1600,1067],[1600,1009],[1600,1080],
+  [1600,1103],[1600,1115],[1600,1000],[1600,1067],[1600,1067],[1280,1600],
+  [1280,1600],[1600,1067],[1600,1067],[1600,1000],[1280,1600],
+];
+const galleryWords = [
+  'Real frames', 'Family first', 'Small moments', 'The bride',
+  'Golden light', 'Colour & joy', 'Open skies', 'Little celebrations',
+  'Quiet seconds', 'The details', 'The rituals', 'Blessings',
+  'Bride in gold', 'The couple', 'The celebration', 'As it happened',
+  'Filmed with feeling',
+];
+
+function GalleryPage() {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [touched, setTouched] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  const step = useCallback((dir: 1 | -1) => {
+    setLightbox((cur) => (cur === null ? cur : (cur + dir + gallery.length) % gallery.length));
+  }, []);
+
+  useEffect(() => {
+    if (lightbox === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [lightbox, step]);
+
+  const openCard = (i: number) => {
+    /* Touch screens: first tap wakes the moving text, second tap opens.
+       Mouse / keyboard: hover already moves the text, click opens. */
+    if (window.matchMedia('(hover: none)').matches && touched !== i) {
+      setTouched(i);
+      return;
+    }
+    setLightbox(i);
+  };
+
+  return (
+    <>
+      <section id="gallery-page" className="chapter gallery-page" aria-labelledby="gallery-page-title">
+        <div className="shell">
+          <PageHeader
+            chapter="02" name="Gallery"
+            title={<span id="gallery-page-title">Real <em>frames.</em></span>}
+            note={<>All 17 photographs — weddings, family and<br />the small moments between the big ones.<br />Touch a frame, watch the text move,<br />tap again to enlarge.</>}
+          />
+          <div className="masonry" aria-label="PRK Visuals wedding photographs">
+            {gallery.map((g, i) => (
+              <button
+                key={g} type="button"
+                className={`masonry-card${touched === i ? ' is-touched' : ''}`}
+                aria-label={`Photograph ${i + 1} of ${gallery.length} — ${galleryWords[i]}. Activate to enlarge.`}
+                onClick={() => openCard(i)}
+                onPointerDown={() => setTouched(i)}
+                onMouseEnter={() => setTouched(i)}
+                onFocus={() => setTouched(i)}
+              >
+                <img
+                  src={MEDIA + g}
+                  alt={`PRK Visuals wedding photograph ${i + 1} — ${galleryWords[i].toLowerCase()}`}
+                  width={galleryDims[i][0]} height={galleryDims[i][1]}
+                  loading={i < 4 ? 'eager' : 'lazy'} draggable={false}
+                />
+                <span className="masonry-shade" aria-hidden="true" />
+                <span className="masonry-caption" aria-hidden="true">
+                  <span className="masonry-word">{galleryWords[i]}</span>
+                  <span className="masonry-num">PRK · {String(i + 1).padStart(2, '0')} / {gallery.length}</span>
+                </span>
+                <span className="masonry-marquee" aria-hidden="true">
+                  <span className="masonry-marquee-track">
+                    {[0, 1].map((dup) => (
+                      <span key={dup} className="masonry-marquee-run">
+                        {`${galleryWords[i]} · PRK Visuals · real frames · `.repeat(3)}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+                <span className="masonry-tap" aria-hidden="true">Tap again to open</span>
+              </button>
+            ))}
+          </div>
+          <p className="gallery-page-foot reveal">
+            Want frames like these from your day?
+            <a href="/contact" className="services-all">Check your date <ArrowRight size={14} /></a>
+          </p>
+        </div>
+      </section>
+      <Ticker />
+      <EnquiryCta />
+      {lightbox !== null && (
+        <div
+          className="frame-lightbox gallery-lightbox" role="dialog" aria-modal="true"
+          aria-label={`Photograph ${lightbox + 1} of ${gallery.length}`}
+          onClick={() => setLightbox(null)}
+          onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+          }}
+        >
+          <figure className="gallery-lightbox-figure" onClick={(e) => e.stopPropagation()}>
+            <img
+              key={gallery[lightbox]} src={MEDIA + gallery[lightbox]}
+              alt={`PRK Visuals wedding photograph ${lightbox + 1} — ${galleryWords[lightbox].toLowerCase()}, enlarged`}
+              width={galleryDims[lightbox][0]} height={galleryDims[lightbox][1]}
+            />
+            <figcaption>
+              <span className="gallery-lightbox-word">{galleryWords[lightbox]}</span>
+              <span>{lightbox + 1} / {gallery.length} · swipe or use arrows</span>
+            </figcaption>
+          </figure>
+          <button type="button" className="frame-lightbox-close" aria-label="Close photograph"
+            onClick={() => setLightbox(null)}>×</button>
+          <button type="button" className="gallery-lightbox-nav gallery-lightbox-prev" aria-label="Previous photograph"
+            onClick={(e) => { e.stopPropagation(); step(-1); }}>←</button>
+          <button type="button" className="gallery-lightbox-nav gallery-lightbox-next" aria-label="Next photograph"
+            onClick={(e) => { e.stopPropagation(); step(1); }}>→</button>
+        </div>
+      )}
+    </>
+  );
+}
+
 function ServicesPage() {
   return (
     <>
@@ -1210,6 +1354,7 @@ function App() {
       batch('.index-row', { x: -34, opacity: 0, duration: 0.8, ease: 'power3.out' });
       batch('.process-grid li', { y: 42, opacity: 0, duration: 0.85, ease: 'power3.out' });
       batch('.contents-cell', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out' });
+      batch('.masonry-card', { y: 44, opacity: 0, duration: 0.9, ease: 'power3.out' });
       /* Real frames: two infinite marquee rows drifting opposite ways.
          Each track holds two identical sets, so xPercent -50 loops
          seamlessly. Hover / touch / focus pauses; page scroll briefly
@@ -1385,6 +1530,8 @@ function App() {
         );
       case '/weddings':
         return <FilmsPage />;
+      case '/gallery':
+        return <GalleryPage />;
       case '/services':
         return <ServicesPage />;
       case '/about':
