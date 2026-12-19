@@ -1597,3 +1597,59 @@ section[id],span.anchor-alias{scroll-margin-top:calc(var(--nav-h) + 16px)}
   .poster-scroll{display:none}
 }
 @media(prefers-reduced-motion:reduce){.poster-scroll span{animation:none}}
+
+/* ——— Real frames: infinite two-row marquee ———
+   Full-bleed rows drift opposite ways (GSAP), edge fade masks,
+   varied card shapes, hover lift + zoom, tap opens lightbox. */
+.gallery{overflow:hidden}
+.frames-marquee{display:grid;gap:14px;margin-top:8px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.frames-row{overflow:hidden}
+.frames-track{display:flex;width:max-content;will-change:transform}
+.frames-set{display:flex;gap:14px;padding-right:14px}
+.frame-card{position:relative;flex:none;border:0;padding:0;margin:0;cursor:pointer;
+  overflow:hidden;border-radius:18px;background:#0A3A57;
+  box-shadow:0 18px 36px -18px rgba(7,24,38,.45);
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+.frame-card img{display:block;height:100%;width:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.frame-0{width:340px;height:240px}
+.frame-1{width:220px;height:240px}
+.frame-2{width:420px;height:240px}
+.frames-row-2 .frame-0{width:400px}
+.frames-row-2 .frame-2{width:260px}
+.frame-chip{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:999px;
+  background:rgba(7,24,38,.55);backdrop-filter:blur(8px);color:#fff;
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}
+@media(hover:hover){
+  .frame-card:hover{transform:translateY(-6px) scale(1.015);
+    box-shadow:0 30px 50px -20px rgba(7,24,38,.6);z-index:2}
+  .frame-card:hover img{transform:scale(1.08)}
+  .frame-card:hover .frame-chip{opacity:1;transform:none}
+}
+.frame-card:focus-visible{outline:3px solid #37B0E1;outline-offset:3px}
+.frame-lightbox{position:fixed;inset:0;z-index:200;display:flex;align-items:center;
+  justify-content:center;padding:20px;background:rgba(4,18,29,.92);
+  backdrop-filter:blur(10px);animation:frame-in .35s ease}
+.frame-lightbox img{max-width:min(1100px,100%);max-height:88svh;border-radius:18px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.8);animation:frame-in .45s cubic-bezier(.22,1,.36,1)}
+.frame-lightbox-close{position:absolute;top:18px;right:18px;width:48px;height:48px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(7,24,38,.6);
+  color:#fff;font-size:26px;line-height:1;cursor:pointer}
+@keyframes frame-in{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .frames-marquee{gap:10px}
+  .frames-set{gap:10px;padding-right:10px}
+  .frame-0{width:250px;height:180px}
+  .frame-1{width:160px;height:180px}
+  .frame-2{width:300px;height:180px}
+  .frames-row-2 .frame-0{width:290px}
+  .frames-row-2 .frame-2{width:190px}
+  .frame-card{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .frames-row{overflow-x:auto}
+  .frame-lightbox,.frame-lightbox img{animation:none}
+}

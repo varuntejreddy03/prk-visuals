@@ -393,11 +393,48 @@ function FilmsPreview() {
 
 const gallery = Array.from({length:17},(_,i)=>`gallery/prk-${String(i+1).padStart(2,'0')}.webp`);
 function GalleryPreview(){
- return <section id="gallery" className="chapter gallery"><div className="shell">
+ const [lightbox,setLightbox]=useState<string|null>(null);
+ useEffect(()=>{
+  if(!lightbox)return;
+  const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setLightbox(null);};
+  document.addEventListener('keydown',onKey);
+  document.body.style.overflow='hidden';
+  return ()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow='';};
+ },[lightbox]);
+ const rows=[gallery.slice(0,9),gallery.slice(9)];
+ return <section id="gallery" className="chapter gallery">
+ <div className="shell">
  <Folio chapter="02" name="Gallery" />
- <div className="chapter-head reveal"><h2>Real <em>frames.</em></h2><p className="chapter-note">Weddings, family and the small moments<br/>between the big ones.</p></div>
- <div className="gallery-grid">{gallery.map((g,i)=><figure key={g} className="gallery-item reveal"><img src={MEDIA+g} alt={`PRK Visuals photograph ${i+1}`} loading="lazy" /></figure>)}</div>
- </div></section>;
+ <div className="chapter-head reveal"><h2>Real <em>frames.</em></h2><p className="chapter-note">Weddings, family and the small moments<br/>between the big ones. Tap any frame.</p></div>
+ </div>
+ <div className="frames-marquee" aria-label="PRK Visuals wedding photographs, scrolling gallery">
+  {rows.map((row,r)=>(
+   <div key={r} className={`frames-row frames-row-${r+1}`}>
+    <div className="frames-track">
+     {[0,1].map(dup=>(
+      <div key={dup} className="frames-set" aria-hidden={dup===1||undefined}>
+       {row.map((g,i)=>(
+        <button key={g} type="button" className={`frame-card frame-${(i+r)%3}`}
+          tabIndex={dup===1?-1:undefined}
+          aria-label={`Open PRK Visuals photograph ${r*9+i+1}`}
+          onClick={()=>setLightbox(g)}>
+         <img src={MEDIA+g} alt={dup===1?'':`PRK Visuals wedding photograph ${r*9+i+1}`} loading="lazy" draggable={false} />
+         <span className="frame-chip">PRK · {String(r*9+i+1).padStart(2,'0')}</span>
+        </button>
+       ))}
+      </div>
+     ))}
+    </div>
+   </div>
+  ))}
+ </div>
+ {lightbox&&(
+  <div className="frame-lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" onClick={()=>setLightbox(null)}>
+   <img src={MEDIA+lightbox} alt="PRK Visuals wedding photograph, enlarged" />
+   <button type="button" className="frame-lightbox-close" aria-label="Close photograph">×</button>
+  </div>
+ )}
+ </section>;
 }
 
 function Ticker() {
@@ -1135,19 +1172,44 @@ function App() {
       batch('.index-row', { x: -34, opacity: 0, duration: 0.8, ease: 'power3.out' });
       batch('.process-grid li', { y: 42, opacity: 0, duration: 0.85, ease: 'power3.out' });
       batch('.contents-cell', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out' });
-      /* Gallery: staggered rise + gentle image parallax */
-      gsap.set('.gallery-item', { opacity: 0 });
-      ScrollTrigger.batch('.gallery-item', {
-        start: 'top 92%', once: true,
-        onEnter: (els) => gsap.fromTo(els, { y: 44, opacity: 0, scale: 0.97 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.85, stagger: 0.07, ease: 'power3.out', overwrite: true }),
+      /* Real frames: two infinite marquee rows drifting opposite ways.
+         Each track holds two identical sets, so xPercent -50 loops
+         seamlessly. Hover / touch / focus pauses; page scroll briefly
+         speeds the drift (velocity), then it settles back. */
+      const marqueeTweens: gsap.core.Tween[] = [];
+      gsap.utils.toArray<HTMLElement>('.frames-row').forEach((row, r) => {
+        const track = row.querySelector<HTMLElement>('.frames-track');
+        if (!track) return;
+        const reverse = r % 2 === 1;
+        const tween = gsap.fromTo(track,
+          { xPercent: reverse ? -50 : 0 },
+          { xPercent: reverse ? 0 : -50, duration: reverse ? 64 : 52, ease: 'none', repeat: -1 });
+        marqueeTweens.push(tween);
+        const pause = () => gsap.to(tween, { timeScale: 0, duration: 0.5, ease: 'power2.out', overwrite: 'auto' });
+        const resume = () => gsap.to(tween, { timeScale: 1, duration: 0.8, ease: 'power2.out', overwrite: 'auto' });
+        row.addEventListener('mouseenter', pause);
+        row.addEventListener('mouseleave', resume);
+        row.addEventListener('focusin', pause);
+        row.addEventListener('focusout', resume);
+        row.addEventListener('touchstart', pause, { passive: true });
+        row.addEventListener('touchend', resume, { passive: true });
       });
-      gsap.utils.toArray<HTMLElement>('.gallery-item img').forEach((img) => {
-        gsap.fromTo(img, { yPercent: -4 }, {
-          yPercent: 4, ease: 'none',
-          scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true },
+      if (marqueeTweens.length) {
+        ScrollTrigger.create({
+          trigger: '.frames-marquee', start: 'top bottom', end: 'bottom top',
+          onUpdate: (self) => {
+            const boost = gsap.utils.clamp(1, 3.2, 1 + Math.abs(self.getVelocity()) / 900);
+            marqueeTweens.forEach((t) => {
+              if (t.timeScale() > 0) gsap.to(t, { timeScale: boost, duration: 0.4, overwrite: 'auto',
+                onComplete: () => { gsap.to(t, { timeScale: 1, duration: 1.2, ease: 'power2.out' }); } });
+            });
+          },
         });
-      });
+        gsap.from('.frames-row', {
+          y: 56, opacity: 0, duration: 1, stagger: 0.16, ease: 'power3.out',
+          scrollTrigger: { trigger: '.frames-marquee', start: 'top 86%', once: true },
+        });
+      }
       /* Film / plate image parallax */
       gsap.utils.toArray<HTMLElement>('.film-frame img, .plate-mat img').forEach((img) => {
         gsap.fromTo(img, { yPercent: -3, scale: 1.08 }, {
