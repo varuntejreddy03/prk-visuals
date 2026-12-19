@@ -358,7 +358,7 @@ function EnquiryCta({ href = '/contact', heading }: { href?: string; heading?: R
 const heroSlides = [
   { src: 'gallery/prk-12.webp', alt: 'A couple at their wedding ceremony, photographed by PRK Visuals', label: 'The ceremony' },
   { src: 'gallery/prk-10.webp', alt: 'A bride in profile with a red veil', label: 'The details' },
-  { src: 'gallery/prk-14.webp', alt: 'A couple together in warm light', label: 'The couple' },
+  { src: 'hero-couple.webp', alt: 'A bride smiling at the groom in warm backlight, photographed by PRK Visuals', label: 'The couple' },
   { src: 'gallery/prk-11.webp', alt: 'A wedding ritual with flowers', label: 'The rituals' },
   { src: 'hero-last.webp', alt: 'A family jumping together in silhouette against a golden sunset', label: 'The celebration' },
 ] as const;
