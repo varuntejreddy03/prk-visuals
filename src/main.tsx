@@ -3,9 +3,9 @@ import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowRight, ArrowUp, Check, Copy, Mail, Menu, Phone, Play, X, MessageCircle, SquarePlay } from 'lucide-react';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/playfair-display';
-import '@fontsource/playfair-display/400-italic.css';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/dm-serif-display';
+import '@fontsource/dm-serif-display/400-italic.css';
 import './style.css';
 
 /* ————————————————————————————————————————————————
@@ -336,55 +336,27 @@ function EnquiryCta({ href = '/contact', heading }: { href?: string; heading?: R
 
 function Cover() {
   return (
-    <section id="top" className="cover" aria-labelledby="cover-title">
-      <div className="shell">
-        <div className="cover-lines">
-          <span>Wedding films &amp; photography</span>
-          <span className="cover-issue">Issue No. 01</span>
+    <section id="top" className="cover poster" aria-labelledby="cover-title">
+      <div className="poster-copy">
+        <p className="poster-eyebrow">PRK Visuals — Est. for love</p>
+        <h1 id="cover-title" className="poster-title">Filmed<br/>with<br/>feeling.</h1>
+        <p className="poster-sub">Weddings · Receptions · Teasers</p>
+        <div className="cover-ctas">
+          <a className="btn btn-cream" href="/contact">Book your date</a>
+          <FilmDialog film={films[1]}>
+            <button type="button" className="poster-watch"><Play size={16} fill="currentColor" /> Watch a film</button>
+          </FilmDialog>
         </div>
-        <h1 id="cover-title" className="cover-title">
-          <span className="line-mask"><span>Your wedding,</span></span>
-          <span className="line-mask indent"><span><em>as it felt.</em></span></span>
-        </h1>
-        <div className="cover-grid">
-          <div className="cover-lede">
-            <p>PRK Visuals films Indian weddings the way they unfold — the rituals, the nerves, the laughter in between.</p>
-            <div className="cover-ctas">
-              <a className="btn btn-ink" href="/contact">Check your date <ArrowRight size={16} /></a>
-              <FilmDialog film={films[1]}>
-                <button type="button" className="text-link"><Chevron size={13} /> Watch a film</button>
-              </FilmDialog>
-            </div>
-          </div>
-          <figure className="plate cover-plate">
-            <div className="plate-mat">
-              <picture>
-                
-                <img src={MEDIA + 'gallery/prk-04.webp'} alt="A bride smiling during her wedding ceremony" width="1280" height="580" fetchPriority="high" />
-              </picture>
-            </div>
-            <figcaption>
-              <span>Plate 00 — From the wedding of Rajashekar &amp; Yuvasri</span>
-              <span className="plate-folio">Cover</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <nav className="contents" aria-label="Contents">
-          <p className="contents-head"><span>Contents</span><span aria-hidden="true">↓</span></p>
-          <div className="contents-grid">
-            {contents.map((c) => (
-              <a key={c.href} href={c.href} className="contents-cell">
-                <span className="contents-num">{c.n}</span>
-                <span className="contents-label">{c.label}</span>
-                <span className="contents-note">{c.note}</span>
-                <Chevron size={12} />
-              </a>
-            ))}
-          </div>
-        </nav>
+        <p className="poster-contact"><a href={`mailto:${email}`}>{email}</a><br/><a href={`tel:${phone}`}>{phoneDisplay}</a></p>
       </div>
-      <p className="vertical-folio" aria-hidden="true">PRK Visuals — Wedding films &amp; photography</p>
+      <figure className="poster-photo">
+        <img src={MEDIA + 'gallery/prk-04.webp'} alt="A bride smiling during her wedding ceremony" fetchPriority="high" />
+      </figure>
+      <nav className="poster-contents" aria-label="Contents">
+        {contents.map((c) => (
+          <a key={c.href} href={c.href}><span>{c.n}</span> {c.label}</a>
+        ))}
+      </nav>
     </section>
   );
 }
@@ -1278,7 +1250,7 @@ function App() {
             <a href="/" aria-label="PRK Visuals — home">
               <img src={MEDIA + 'prk-logo.webp'} width="365" height="220" alt="PRK Visuals" />
             </a>
-            <p className="colophon-tagline">The feeling, <em>kept.</em></p>
+            <p className="colophon-tagline">Filmed with <em>feeling.</em></p>
           </div>
           <div className="colophon-grid">
             <nav aria-label="Contents">
@@ -1298,7 +1270,7 @@ function App() {
               <p className="folio-label aqua">Colophon</p>
               <p className="colophon-text">
                 PRK Visuals — Wedding films &amp; photography.<br />
-                Issue No. 01 · Set in Playfair &amp; Manrope.
+                Issue No. 01 · Set in DM Serif &amp; DM Sans.
               </p>
             </div>
           </div>
