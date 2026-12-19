@@ -1871,3 +1871,135 @@ section[id],span.anchor-alias{scroll-margin-top:calc(var(--nav-h) + 16px)}
   .btn:hover,.poster-watch:hover,.index-link:hover,.services-all:hover,
   .icon-button:hover,.frame-lightbox-close:hover{transform:none}
 }
+
+/* ——— v5: editorial buttons (not pill/21st), hero slideshow, wedding cards ——— */
+/* Buttons: squared editorial, flat, arrow in cyan chip, no shine/fill */
+.btn,.poster-watch,.film-links .watch-link,.index-link,.services-all,.films-cta a,.player-foot a{
+  border-radius:14px;overflow:visible;box-shadow:none!important;
+  font-weight:650;letter-spacing:.01em}
+.btn::before,.poster-watch::before,.film-links .watch-link::before,.index-link::before,
+.services-all::before,.sticky-bar a::before,.btn::after,.poster-watch::after,
+.film-links .watch-link::after,.index-link::after,.services-all::after{display:none!important}
+.btn{background:#071826;color:#fff;border:1px solid #071826}
+.btn:hover{background:#0A3A57;color:#fff;transform:translateY(-1px)}
+.btn-paper,.btn-cream,.poster .btn-cream,.cta-band .btn-paper,.enquiry-form .btn-paper{
+  background:#fff;color:#071826;border:1px solid #fff}
+.btn-paper:hover,.btn-cream:hover,.poster .btn-cream:hover,.cta-band .btn-paper:hover{
+  background:#56D5FB;color:#04263B}
+.btn svg:last-child{background:#37B0E1;color:#04263B;border-radius:8px;
+  padding:4px;width:24px;height:24px;box-sizing:border-box}
+.btn-paper svg:last-child,.btn-cream svg:last-child{background:#071826;color:#56D5FB}
+.poster-watch{background:rgba(7,24,38,.45);border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(8px);color:#fff;border-radius:14px}
+.poster-watch:hover{background:#fff;color:#071826;transform:translateY(-1px)}
+.watch-disc{background:#37B0E1;color:#04263B;border-radius:8px;box-shadow:none}
+.chip{border-radius:10px}
+.chip.is-selected{background:#37B0E1;color:#04263B;border-color:#37B0E1}
+.sticky-bar{border-radius:18px!important}
+.sticky-bar a{border-radius:12px}
+.sticky-bar .sticky-primary{background:#37B0E1;color:#04263B}
+.index-link,.services-all{border-radius:12px}
+.menu-button,.icon-button{border-radius:12px!important}
+
+/* Hero slideshow: crossfade + slow Ken Burns, progress bars */
+.poster-slides{position:absolute;inset:0}
+.poster-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:50% 32%;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.poster-slide.is-active{opacity:1;animation:kenburns 6s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.07)}to{transform:scale(1)}}
+.poster-dots{display:flex;align-items:center;gap:8px;margin-top:26px}
+.poster-dots button{background:none;border:0;padding:10px 0;cursor:pointer}
+.poster-dots button span{display:block;width:34px;height:3px;border-radius:99px;
+  background:rgba(255,255,255,.35);transition:background .3s,width .3s}
+.poster-dots button.is-active span{background:#56D5FB;width:52px}
+.poster-slide-label{margin-left:10px;font-size:11px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:#BCDCEC}
+@media(max-width:760px){
+  .poster-slide{object-position:50% 28%}
+  .poster-dots{margin-top:18px}
+  .poster-dots button span{width:26px}
+  .poster-dots button.is-active span{width:40px}
+  .poster-slide-label{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .poster-slide{transition:none;animation:none!important}
+}
+
+/* Wedding videos: cinematic 2-card grid, overlay chip, info panel */
+.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.film-grid .film-plate{display:block;margin:0!important;background:#0D2A3F;
+  border:1px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s}
+.film-grid .film-plate:hover{transform:translateY(-5px);border-color:rgba(86,213,251,.55)}
+.film-grid .film-frame{position:relative;display:block;width:100%;padding:0;
+  border-radius:0;aspect-ratio:16/10;overflow:hidden;background:#071826;cursor:pointer}
+.film-grid .film-frame img{width:100%;height:100%;object-fit:cover;border-radius:0;
+  transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.film-grid .film-frame:hover img{transform:scale(1.05)}
+.film-grid .film-frame::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(4,18,29,.55),transparent 45%)}
+.film-kind-chip{position:absolute;top:14px;left:14px;z-index:2;
+  background:rgba(7,24,38,.72);color:#A8E3FA;border:1px solid rgba(86,213,251,.4);
+  padding:6px 11px;border-radius:999px;font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.film-grid .play-disc{position:absolute;left:18px;bottom:18px;z-index:2;
+  width:56px;height:56px;border-radius:16px;background:#37B0E1;color:#04263B;
+  display:flex;align-items:center;justify-content:center;box-shadow:none;
+  transition:transform .3s,background .3s}
+.film-grid .film-frame:hover .play-disc{transform:scale(1.08);background:#56D5FB}
+.film-play-label{position:absolute;left:86px;bottom:34px;z-index:2;color:#fff;
+  font-weight:700;font-size:14px;letter-spacing:.02em}
+.film-grid .film-caption{padding:20px 22px 22px}
+.film-grid .film-caption h3{font-size:clamp(1.4rem,2vw,1.8rem);margin:10px 0 6px}
+.film-grid .film-descriptor{margin-bottom:16px}
+.film-grid .film-links{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.film-grid .film-links .watch-link{border-radius:12px;min-height:48px;
+  background:#fff;color:#071826;border:1px solid #fff}
+.film-grid .film-links .watch-link:hover{background:#56D5FB;color:#04263B}
+.film-grid .film-links .film-page-link{border-radius:12px;min-height:48px;
+  background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.film-grid .film-links .film-page-link:hover{background:#fff;color:#071826}
+@media(max-width:760px){
+  .film-grid{grid-template-columns:1fr;gap:22px}
+  .film-grid .film-caption{padding:18px}
+  .film-grid .play-disc{width:50px;height:50px;left:14px;bottom:14px}
+  .film-play-label{left:76px;bottom:28px}
+}
+.btn,.poster-watch,.masthead .btn-small,.film-links .watch-link,.film-links .film-page-link{
+  border-radius:12px!important}
+.masthead .btn-small{background:#fff!important;color:#071826!important;
+  border:1px solid #fff!important;box-shadow:none!important}
+.masthead .btn-small:hover{background:#56D5FB!important}
+.film-grid .play-disc{left:18px!important;bottom:18px!important;top:auto!important;
+  right:auto!important;transform:none;margin:0}
+.film-grid .film-frame:hover .play-disc{transform:scale(1.08)}
+@media(max-width:760px){.film-grid .play-disc{left:14px!important;bottom:14px!important}}
+
+/* Navbar best fixed: solid navy, constant height, clean links, squared CTA */
+.masthead{position:fixed!important;top:0;left:0;right:0;height:var(--nav-h);
+  background:#071826;border-bottom:1px solid rgba(255,255,255,.12);
+  box-shadow:none;backdrop-filter:none}
+.masthead::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,#1E8FC9,#56D5FB,#1E8FC9)}
+.masthead.is-scrolled{box-shadow:0 12px 32px -18px rgba(0,0,0,.75)}
+.masthead-inner{display:flex;align-items:center;height:100%}
+.masthead-nav{background:none;border:0;border-radius:0;padding:0;gap:6px}
+.masthead-nav a{position:relative;padding:10px 14px;border-radius:10px;
+  font-size:14px;font-weight:650;color:#D9EAF2;text-transform:none;letter-spacing:0}
+.masthead-nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.masthead-nav a.is-active{background:none;color:#fff}
+.masthead-nav a.is-active::after{content:"";display:block;position:absolute;
+  left:14px;right:14px;bottom:4px;height:2px;border-radius:99px;background:#56D5FB}
+.masthead-nav .nav-num{color:#56D5FB;font-size:11px}
+.masthead-phone{font-weight:650}
+.masthead-phone:hover{color:#56D5FB}
+.masthead .btn-small{border-radius:11px!important;min-height:42px;padding:10px 18px}
+.menu-button{border-radius:11px!important;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.22);color:#fff}
+.menu-button:hover{background:rgba(255,255,255,.16)}
+@media(max-width:760px){
+  .masthead-inner{width:calc(100% - 28px)}
+  .brand img{height:28px}
+  .masthead .btn-small{min-height:40px;padding:9px 14px;font-size:13px}
+  .menu-button{width:42px;height:42px;min-height:42px}
+}

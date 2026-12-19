@@ -283,7 +283,9 @@ function FilmPlate({ film, offset = false, hero = false }: { film: FilmEntry; of
       <FilmDialog film={film}>
         <button type="button" className={`film-frame${film.cover === 'film-two.webp' ? ' is-letterboxed' : ''}`} aria-label={`Play wedding — ${film.title}, ${film.kind.toLowerCase()}`}>
           <img src={MEDIA + film.cover} width="1280" height="720" alt="" loading="lazy" />
+          <span className="film-kind-chip" aria-hidden="true">{film.kind}</span>
           <span className="play-disc" aria-hidden="true"><Play size={24} fill="currentColor" /></span>
+          <span className="film-play-label" aria-hidden="true">Play wedding</span>
         </button>
       </FilmDialog>
       <div className="film-caption">
@@ -344,15 +346,34 @@ function EnquiryCta({ href = '/contact', heading }: { href?: string; heading?: R
 
 /* ————————————————— Sections (shared across pages) ————————————————— */
 
+const heroSlides = [
+  { src: 'gallery/prk-04.webp', alt: 'A bride holding her veil, photographed by PRK Visuals', label: 'The bride' },
+  { src: 'gallery/prk-10.webp', alt: 'A bride in profile with a red veil', label: 'The details' },
+  { src: 'gallery/prk-14.webp', alt: 'A couple together in warm light', label: 'The couple' },
+  { src: 'gallery/prk-11.webp', alt: 'A wedding ritual with flowers', label: 'The rituals' },
+  { src: 'gallery/prk-15.webp', alt: 'A wedding ceremony with family and guests', label: 'The celebration' },
+] as const;
+
 function Cover() {
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (new URLSearchParams(window.location.search).has('noanim')) return;
+    const id = window.setInterval(() => setSlide((v) => (v + 1) % heroSlides.length), 4500);
+    return () => window.clearInterval(id);
+  }, [paused]);
   return (
-    <section id="top" className="cover poster" aria-labelledby="cover-title">
-      <figure className="poster-photo" aria-hidden="true">
-        <video className="poster-video" autoPlay muted loop playsInline preload="metadata"
-          poster={MEDIA + 'hero.webp'}>
-          <source src={MEDIA + 'hero.webm'} type="video/webm" />
-          <source src={MEDIA + 'hero.mp4'} type="video/mp4" />
-        </video>
+    <section id="top" className="cover poster" aria-labelledby="cover-title"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <figure className="poster-photo poster-slides" aria-label="PRK Visuals wedding photographs">
+        {heroSlides.map((h, i) => (
+          <img key={h.src} src={MEDIA + h.src} alt={i === slide ? h.alt : ''}
+            className={`poster-slide${i === slide ? ' is-active' : ''}`}
+            loading={i === 0 ? 'eager' : 'lazy'} aria-hidden={i !== slide} />
+        ))}
       </figure>
       <div className="poster-copy">
         <p className="poster-eyebrow"><span className="eyebrow-dot" aria-hidden="true" /> Wedding films &amp; photography</p>
@@ -365,6 +386,19 @@ function Cover() {
           </FilmDialog>
         </div>
         <p className="poster-meta">Weddings <span aria-hidden="true">·</span> Receptions <span aria-hidden="true">·</span> Teasers <span aria-hidden="true">·</span> Highlights</p>
+        <div className="poster-dots" role="tablist" aria-label="Hero photographs">
+          {heroSlides.map((h, i) => (
+            <button key={h.src} type="button" role="tab" aria-selected={i === slide}
+              aria-label={`Show photograph ${i + 1}: ${h.label}`}
+              className={i === slide ? 'is-active' : undefined}
+              onClick={() => setSlide(i)}>
+              <span aria-hidden="true" />
+            </button>
+          ))}
+          <span className="poster-slide-label" aria-hidden="true">
+            {String(slide + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')} — {heroSlides[slide].label}
+          </span>
+        </div>
       </div>
       <a className="poster-scroll" href="#weddings" aria-label="Scroll to weddings"><span aria-hidden="true" /></a>
     </section>
@@ -381,9 +415,11 @@ function FilmsPreview() {
           <h2 id="weddings-title">Selected <em>weddings.</em></h2>
           <p className="chapter-note">Two weddings, two very different days.<br />Press play — then imagine yours.</p>
         </div>
-        {films.map((film, i) => (
-          <FilmPlate key={film.id} film={film} offset={i % 2 === 1} />
-        ))}
+        <div className="film-grid">
+          {films.map((film) => (
+            <FilmPlate key={film.id} film={film} />
+          ))}
+        </div>
         <FilmsFoot variant="home" />
       </div>
     </section>
@@ -783,9 +819,11 @@ function FilmsPage() {
             title={<span id="weddings-page-title">Selected <em>weddings.</em></span>}
             note={<>Two weddings, two very different days.<br />Press play — then imagine yours.</>}
           />
-          {films.map((film, i) => (
-            <FilmPlate key={film.id} film={film} offset={i % 2 === 1} />
-          ))}
+          <div className="film-grid">
+            {films.map((film) => (
+              <FilmPlate key={film.id} film={film} />
+            ))}
+          </div>
           <FilmsFoot variant="films" />
         </div>
       </section>
@@ -1222,9 +1260,9 @@ function App() {
         xPercent: -12, ease: 'none',
         scrollTrigger: { trigger: '.ticker', start: 'top bottom', end: 'bottom top', scrub: 1 },
       });
-      /* Hero video: slow cinematic push-in, settles (no scroll drift) */
-      gsap.fromTo('.poster-video', { scale: 1.06, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 2.2, ease: 'power2.out' });
+      /* Hero slideshow: first frame settles in (crossfade is CSS) */
+      gsap.fromTo('.poster-slides', { opacity: 0 },
+        { opacity: 1, duration: 1.4, ease: 'power2.out' });
       /* Buttons: gentle lift on hover (desktop pointers only) */
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         gsap.utils.toArray<HTMLElement>('.btn, .poster-watch, .watch-link').forEach((el) => {
