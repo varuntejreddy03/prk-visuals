@@ -2092,3 +2092,72 @@ section[id],span.anchor-alias{scroll-margin-top:calc(var(--nav-h) + 16px)}
   .masonry-card.is-touched img{transform:none}
   .gallery-lightbox-figure img{animation:none}
 }
+
+/* ——— Footer v2: CTA + brand/explore/contact/services + StaffArc credit ——— */
+.colophon{position:relative;background:linear-gradient(180deg,#0A2A42 0%,#071826 55%);color:#EAF4F9;padding:0 0 26px;overflow:hidden}
+.colophon::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,#56D5FB,#37B0E1,#1E8FC9)}
+.colophon .shell{border-top:0;padding-top:clamp(40px,5vw,64px)}
+.footer-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:22px 40px;padding-bottom:clamp(30px,4vw,44px);border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-cta-title{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(2rem,4.2vw,3.2rem);
+  line-height:1.05;margin:8px 0 6px;color:#fff}
+.footer-cta-title em{font-style:italic;color:#56D5FB}
+.footer-cta-copy{color:#A9C3D2;font-size:15px}
+.footer-cta-actions{display:flex;flex-wrap:wrap;gap:12px}
+.footer-btn-primary,.footer-btn-ghost{min-height:50px;padding:0 22px;border-radius:12px;
+  font-size:14.5px;font-weight:750;letter-spacing:.01em}
+.footer-btn-primary{background:linear-gradient(135deg,#56D5FB,#1E8FC9);color:#04263B;border:0;
+  box-shadow:0 14px 30px -14px rgba(55,176,225,.8)}
+.footer-btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.footer-btn-primary:hover,.footer-btn-ghost:hover{transform:translateY(-2px)}
+.colophon-grid{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1fr;
+  gap:clamp(26px,3.5vw,52px);border-top:0;padding-top:clamp(30px,4vw,44px)}
+.footer-brand img{height:54px;width:auto}
+.footer-brand .colophon-text{margin:16px 0 14px;max-width:34ch;color:#A9C3D2;font-size:14.5px;line-height:1.65}
+.footer-youtube{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:#BDEBFF;
+  font-size:14px;font-weight:700}
+.footer-youtube:hover{color:#fff}
+.colophon-grid nav,.colophon-grid>div{display:flex;flex-direction:column;align-items:flex-start}
+.colophon-grid .folio-label{margin-bottom:12px;color:#56D5FB}
+.colophon-grid a,.colophon-domain{display:inline-flex;align-items:center;gap:9px;min-height:38px;
+  color:#C7DCE8;font-weight:600;font-size:14.5px;transition:color .25s ease,transform .25s ease}
+.colophon-grid a span{color:#56D5FB;font-size:10.5px;font-weight:800;letter-spacing:.16em}
+.colophon-grid a:hover{color:#fff;transform:translateX(3px)}
+.colophon-grid a[aria-current="page"]{color:#fff}
+.colophon-domain{color:#7E9DB0}
+.colophon-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 28px;margin-top:clamp(30px,4vw,44px);padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#8FB0C4}
+.footer-credit strong{color:#56D5FB;letter-spacing:.14em}
+.back-top{display:inline-flex;align-items:center;gap:7px;min-height:40px;color:#EAF4F9;
+  font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.back-top:hover{color:#56D5FB}
+@media(max-width:900px){
+  .colophon-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .colophon{padding-bottom:22px}
+  .colophon .shell{padding-top:34px}
+  .footer-cta{gap:18px;padding-bottom:26px}
+  .footer-cta-title{font-size:2rem}
+  .footer-cta-actions{width:100%}
+  .footer-btn-primary,.footer-btn-ghost{flex:1;justify-content:center;min-height:48px;padding:0 14px}
+  .colophon-grid{gap:24px 18px;padding-top:26px}
+  .footer-brand img{height:44px}
+  .colophon-grid a,.colophon-domain{min-height:36px;font-size:14px}
+  .colophon-base{flex-direction:row;align-items:center;margin-top:26px;padding-top:16px;font-size:10px}
+  .back-top{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .footer-btn-primary:hover,.footer-btn-ghost:hover,.colophon-grid a:hover{transform:none}
+}
+@media(max-width:760px){
+  .footer-services{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  .footer-services .folio-label{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .colophon-grid>.footer-services{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+}

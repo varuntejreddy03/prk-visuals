@@ -1416,7 +1416,7 @@ function App() {
         });
       }
       /* Footer logo + colophon soft rise */
-      batch('.colophon-top, .colophon-grid > *', { y: 28, opacity: 0, duration: 0.85, ease: 'power3.out' });
+      batch('.footer-cta, .colophon-grid > *, .colophon-base', { y: 28, opacity: 0, duration: 0.85, ease: 'power3.out' });
     });
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 350);
     return () => { window.clearTimeout(refresh); ctx.revert(); };
@@ -1630,39 +1630,68 @@ function App() {
         {renderPage()}
       </main>
 
-      {/* ——— Colophon footer ——— */}
+      {/* ——— Footer ——— */}
       <footer className="colophon">
         <div className="shell">
-          <div className="colophon-top">
-            <a href="/" aria-label="PRK Visuals — home">
-              <img src={MEDIA + 'prk-logo.webp'} width="365" height="220" alt="PRK Visuals" />
-            </a>
-            <p className="colophon-tagline">Filmed with <em>feeling.</em></p>
+          <div className="footer-cta">
+            <div>
+              <p className="folio-label aqua">Your wedding, our lens</p>
+              <p className="footer-cta-title">Filmed with <em>feeling.</em></p>
+              <p className="footer-cta-copy">Tell us your date — we’ll check if we’re free to film it.</p>
+            </div>
+            <div className="footer-cta-actions">
+              <a href="/contact" className="btn footer-btn-primary">Check your date <ArrowRight size={16} /></a>
+              <a href={`https://wa.me/${phone.slice(1)}`} target="_blank" rel="noreferrer" className="btn footer-btn-ghost">
+                <MessageCircle size={16} /> WhatsApp us
+              </a>
+            </div>
           </div>
+
           <div className="colophon-grid">
-            <nav aria-label="Contents">
-              <p className="folio-label aqua">Contents</p>
+            <div className="footer-brand">
+              <a href="/" aria-label="PRK Visuals — home">
+                <img src={MEDIA + 'prk-logo.webp'} width="365" height="220" alt="PRK Visuals" />
+              </a>
+              <p className="colophon-text">
+                Wedding films &amp; photography — the vows, the voices, and the
+                moments you were too busy living to notice.
+              </p>
+              <a className="footer-youtube" href={channel} target="_blank" rel="noreferrer">
+                <SquarePlay size={17} /> YouTube — @prkvisuals
+              </a>
+            </div>
+
+            <nav aria-label="Explore">
+              <p className="folio-label aqua">Explore</p>
               {contents.map((c) => (
-                <a key={c.href} href={c.href} aria-current={isActive(c.href) ? 'page' : undefined}><span>{c.n}</span> {c.label}</a>
+                <a key={c.href} href={c.href} aria-current={isActive(c.href) ? 'page' : undefined}>
+                  <span>{c.n}</span> {c.label}
+                </a>
               ))}
             </nav>
+
             <div>
               <p className="folio-label aqua">Contact</p>
-              <a href={`tel:${phone}`}>{phoneDisplay}</a>
-              <a href={`mailto:${email}`}>{email}</a>
-              <a href={channel} target="_blank" rel="noreferrer">YouTube — @prkvisuals ↗</a>
+              <a href={`tel:${phone}`}><Phone size={15} /> {phoneDisplay}</a>
+              <a href={`mailto:${email}`}><Mail size={15} /> {email}</a>
+              <a href={`https://wa.me/${phone.slice(1)}`} target="_blank" rel="noreferrer">
+                <MessageCircle size={15} /> WhatsApp
+              </a>
               <span className="colophon-domain">prkvisuals.com</span>
             </div>
-            <div>
-              <p className="folio-label aqua">Colophon</p>
-              <p className="colophon-text">
-                PRK Visuals — Wedding films &amp; photography.<br />
-                Issue No. 01 · Set in DM Serif &amp; DM Sans.
-              </p>
+
+            <div className="footer-services">
+              <p className="folio-label aqua">Services</p>
+              {services.map((s) => (
+                <a key={s.n} href="/services"><span>{s.n}</span> {s.title}</a>
+              ))}
+              <a href="/contact"><span>04</span> Check your date</a>
             </div>
           </div>
+
           <div className="colophon-base">
-            <p>© {new Date().getFullYear()} PRK Visuals. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} PRK Visuals · All rights reserved</p>
+            <p className="footer-credit">Website by <strong>StaffArc</strong></p>
             <button type="button" className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
               Back to top <ArrowUp size={14} />
             </button>
