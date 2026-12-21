@@ -2163,3 +2163,57 @@ section[id],span.anchor-alias{scroll-margin-top:calc(var(--nav-h) + 16px)}
 }
 .poster-instagram{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;border:1px solid rgba(255,255,255,.35);border-radius:99px;background:rgba(7,24,38,.45);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
 .poster-instagram:hover{border-color:#56D5FB;color:#56D5FB}
+
+/* ——— Client final change 2026-12-21: dark blue near-black background +
+   wedding videos placement as 4 (4-column grid) ——— */
+:root{
+  --paper:#EAF4F9; --paper-deep:#081222;
+  --ink:#050A14; --ink-panel:#0A1728;
+  --muted-on-paper:#A9C3D2; --muted-on-ink:#A9C3D2;
+  --terra:#0E2A44; --terra-deep:#050A14;
+  --rule-on-paper:rgba(255,255,255,.14); --rule-on-ink:rgba(255,255,255,.14);
+  --gold-on-paper:#56D5FB; --link-on-paper:#7DD7EA;
+  color-scheme:dark;
+}
+html,body{background:#050A14}
+body{color:#EAF4F9}
+.chapter,.manifesto,.process,.ticker{background:#050A14;color:#EAF4F9}
+.chapter-ink,.poster,.masthead,.menu-overlay,.colophon,.sticky-bar{background:#050A14}
+.poster-contents{background:#081222}
+.chapter-head h2 em,.faq-head h2 em,.about-copy h2 em,.chapter-head h1 em,.faq-head h1 em{color:#56D5FB}
+.text-link:hover,.about-contact a:hover,.gallery-open-link:hover,.services-all:hover{color:#fff}
+.gallery-open-link{color:#7DD7EA}
+.index-row,.process-grid li,.faq-list details,.combo-band{
+  background:linear-gradient(180deg,#0A1728,#071120);color:#EAF4F9;
+  border-color:rgba(86,213,251,.18);box-shadow:none}
+.index-row:hover,.process-grid li:hover,.faq-list details:hover{background:#0C1C31}
+.plate-mat{background:#0A1728;border-color:rgba(255,255,255,.14)}
+.film-plate,.enquiry-form{background:linear-gradient(180deg,#0A1728,#060D1A)}
+.colophon{background:linear-gradient(180deg,#071120,#050A14)}
+.btn{background:#0E2A44;color:#fff;border-color:rgba(255,255,255,.25)}
+.btn:hover{background:#123656;color:#fff}
+.index-link{background:rgba(255,255,255,.08);color:#fff}
+.services-all{color:#EAF4F9;border-color:rgba(255,255,255,.35)}
+
+/* Wedding videos: placement as 4 — 4 columns desktop, 2 tablet, 1 mobile.
+   Only the 2 real client films exist; grid keeps 4 slots for future films. */
+.film-grid{grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,26px)}
+.film-grid .film-plate{background:#0A1728}
+.film-grid .film-caption{padding:16px 16px 18px}
+.film-grid .film-caption h3{font-size:1.25rem;line-height:1.15}
+.film-grid .film-descriptor{font-size:13.5px}
+.film-grid .film-links{grid-template-columns:1fr}
+.film-grid .play-disc{width:46px;height:46px;left:14px!important;bottom:14px!important}
+.film-play-label{left:70px;bottom:26px;font-size:13px}
+.film-kind-chip{top:10px;left:10px;font-size:10px;padding:5px 9px}
+@media(max-width:1100px){.film-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+  .film-grid{grid-template-columns:1fr;gap:22px}
+  .film-grid .film-caption{padding:18px}
+  .film-grid .film-links{grid-template-columns:1.2fr 1fr}
+  .index-row,.process-grid li,.faq-list details{background:#0A1728}
+  .index-row:hover,.process-grid li:hover{background:#0C1C31}
+}
+@media(min-width:1101px){.film-grid .film-plate:first-child{grid-column:2}}
+.index-num{background:rgba(86,213,251,.14);color:#56D5FB}
+.process-num{color:#56D5FB}
