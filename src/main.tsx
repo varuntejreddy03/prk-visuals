@@ -36,6 +36,8 @@ const instagram = 'https://www.instagram.com/prk_visuals/';
 const films = [
   { id: '-xcKuJpjgpw', slug: 'karishma-ali-baig', title: 'Karishma & Ali Baig', kind: 'Wedding teaser', descriptor: 'A Beautiful Beginning — the teaser.', cover: 'film-one.webp', plate: 'Plate 01' },
   { id: 'a-i4LoDgBj8', slug: 'rajashekar-yuvasri', title: 'Rajashekar & Yuvasri', kind: 'Wedding highlights', descriptor: 'The wedding day, in highlights.', cover: 'film-two.webp', plate: 'Plate 02' },
+  { id: 'XlYdP7htzOc', slug: 'dharwik-chowdary-turns-one', title: 'Dharwik Chowdary Turns ONE!', kind: '1st Birthday Teaser', descriptor: '1st Birthday Teaser | Birthday Celebration | 4K', cover: 'film-three.webp', plate: 'Plate 03' },
+  { id: 'DysnVtrMYL8', slug: 'baby-samhita-half-saree', title: 'Baby Samhita', kind: 'Half Saree Function Highlights', descriptor: 'Half Saree Function Highlights.', cover: 'film-four.webp', plate: 'Plate 04' },
 ] as const;
 type FilmEntry = (typeof films)[number];
 
@@ -90,7 +92,7 @@ const ROUTE_META: Record<string, PageMeta> = {
   },
   '/weddings': {
     title: 'Weddings | PRK Visuals',
-    description: 'Watch selected weddings by PRK Visuals — Karishma & Ali Baig’s teaser and Rajashekar & Yuvasri’s highlights. Then check your date.',
+    description: 'Watch selected films by PRK Visuals — wedding teaser, wedding highlights, 1st birthday teaser and half saree highlights. Then check your date.',
     image: '/media/film-two.webp',
   },
   '/weddings/karishma-ali-baig': {
@@ -102,6 +104,16 @@ const ROUTE_META: Record<string, PageMeta> = {
     title: 'Rajashekar & Yuvasri — Wedding Highlights | PRK Visuals',
     description: 'The wedding day, in highlights — watch Rajashekar & Yuvasri’s wedding film by PRK Visuals, then check your date.',
     image: '/media/film-two.webp',
+  },
+  '/weddings/dharwik-chowdary-turns-one': {
+    title: 'Dharwik Chowdary Turns ONE! — 1st Birthday Teaser | PRK Visuals',
+    description: 'Watch Dharwik Chowdary Turns ONE! 1st Birthday Teaser by PRK Visuals, then check your date.',
+    image: '/media/film-three.webp',
+  },
+  '/weddings/baby-samhita-half-saree': {
+    title: 'Baby Samhita — Half Saree Function Highlights | PRK Visuals',
+    description: 'Watch Baby Samhita Half Saree Function Highlights by PRK Visuals, then check your date.',
+    image: '/media/film-four.webp',
   },
   '/gallery': {
     title: 'Gallery — Real Frames | PRK Visuals',
@@ -290,11 +302,11 @@ function FilmPlate({ film, offset = false, hero = false }: { film: FilmEntry; of
   return (
     <article className={`film-plate reveal${offset ? ' is-offset' : ''}${hero ? ' is-hero' : ''}`}>
       <FilmDialog film={film}>
-        <button type="button" className={`film-frame${film.cover === 'film-two.webp' ? ' is-letterboxed' : ''}`} aria-label={`Play wedding — ${film.title}, ${film.kind.toLowerCase()}`}>
+        <button type="button" className={`film-frame${film.cover === 'film-two.webp' ? ' is-letterboxed' : ''}`} aria-label={`Play film — ${film.title}, ${film.kind.toLowerCase()}`}>
           <img src={MEDIA + film.cover} width="1280" height="720" alt="" loading="lazy" />
           <span className="film-kind-chip" aria-hidden="true">{film.kind}</span>
           <span className="play-disc" aria-hidden="true"><Play size={24} fill="currentColor" /></span>
-          <span className="film-play-label" aria-hidden="true">Play wedding</span>
+          <span className="film-play-label" aria-hidden="true">Play film</span>
         </button>
       </FilmDialog>
       <div className="film-caption">
@@ -303,11 +315,11 @@ function FilmPlate({ film, offset = false, hero = false }: { film: FilmEntry; of
         <p className="film-descriptor">{film.descriptor}</p>
         <div className="film-links">
           <FilmDialog film={film}>
-            <button type="button" className="watch-link"><Chevron size={12} /> Watch wedding</button>
+            <button type="button" className="watch-link"><Chevron size={12} /> Watch film</button>
           </FilmDialog>
           {!hero && (
             <a href={`/weddings/${film.slug}`} className="watch-link film-page-link">
-              Wedding page <ArrowRight size={14} />
+              Film page <ArrowRight size={14} />
             </a>
           )}
         </div>
@@ -427,7 +439,7 @@ function FilmsPreview() {
         <Folio chapter="01" name="Weddings" dark />
         <div className="chapter-head reveal">
           <h2 id="weddings-title">Selected <em>weddings.</em></h2>
-          <p className="chapter-note">Two weddings, two very different days.<br />Press play — then imagine yours.</p>
+          <p className="chapter-note">Four films, four very different days.<br />Press play — then imagine yours.</p>
         </div>
         <div className="film-grid">
           {films.map((film) => (
@@ -835,7 +847,7 @@ function FilmsPage() {
           <PageHeader
             chapter="01" name="Weddings" dark
             title={<span id="weddings-page-title">Selected <em>weddings.</em></span>}
-            note={<>Two weddings, two very different days.<br />Press play — then imagine yours.</>}
+            note={<>Four films, four very different days.<br />Press play — then imagine yours.</>}
           />
           <div className="film-grid">
             {films.map((film) => (
@@ -861,7 +873,7 @@ function FilmPage({ film }: { film: FilmEntry }) {
         <div className="shell">
           <PageHeader
             chapter="01" name={`${film.plate} · ${film.kind}`} dark
-            title={<span id="film-page-title">{first} <em>&amp; {second}.</em></span>}
+            title={<span id="film-page-title">{second ? <>{first} <em>&amp; {second}.</em></> : film.title}</span>}
             note={<>{film.descriptor}<br /><a href="/weddings" className="page-head-back">← All weddings</a></>}
           />
           <FilmPlate film={film} hero />

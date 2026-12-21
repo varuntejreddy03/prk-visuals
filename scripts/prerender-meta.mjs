@@ -23,7 +23,7 @@ const ROUTES = [
   {
     path: '/weddings',
     title: 'Weddings | PRK Visuals',
-    description: 'Watch selected weddings by PRK Visuals — Karishma & Ali Baig’s teaser and Rajashekar & Yuvasri’s highlights. Then check your date.',
+    description: 'Watch selected films by PRK Visuals — wedding teaser, wedding highlights, 1st birthday teaser and half saree highlights. Then check your date.',
     image: '/media/film-two.webp',
   },
   {
@@ -37,6 +37,18 @@ const ROUTES = [
     title: 'Rajashekar & Yuvasri — Wedding Highlights | PRK Visuals',
     description: 'The wedding day, in highlights — watch Rajashekar & Yuvasri’s wedding film by PRK Visuals, then check your date.',
     image: '/media/film-two.webp',
+  },
+  {
+    path: '/weddings/dharwik-chowdary-turns-one',
+    title: 'Dharwik Chowdary Turns ONE! — 1st Birthday Teaser | PRK Visuals',
+    description: 'Watch Dharwik Chowdary Turns ONE! 1st Birthday Teaser by PRK Visuals, then check your date.',
+    image: '/media/film-three.webp',
+  },
+  {
+    path: '/weddings/baby-samhita-half-saree',
+    title: 'Baby Samhita — Half Saree Function Highlights | PRK Visuals',
+    description: 'Watch Baby Samhita Half Saree Function Highlights by PRK Visuals, then check your date.',
+    image: '/media/film-four.webp',
   },
   {
     path: '/gallery',
