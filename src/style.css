@@ -2214,7 +2214,11 @@ body{color:#EAF4F9}
   .index-row,.process-grid li,.faq-list details{background:#0A1728}
   .index-row:hover,.process-grid li:hover{background:#0C1C31}
 }
-@media(min-width:1101px){.film-grid .film-plate:first-child{grid-column:2}}
+/* 4 films now: one row desktop, equal heights, no offset/empty space */
+.film-grid{align-items:stretch}
+.film-grid .film-plate{display:flex;flex-direction:column;height:100%}
+.film-grid .film-caption{display:flex;flex-direction:column;flex:1}
+.film-grid .film-links{margin-top:auto}
 .index-num{background:rgba(86,213,251,.14);color:#56D5FB}
 .process-num{color:#56D5FB}
 
