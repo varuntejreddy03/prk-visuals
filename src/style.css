@@ -2217,3 +2217,47 @@ body{color:#EAF4F9}
 @media(min-width:1101px){.film-grid .film-plate:first-child{grid-column:2}}
 .index-num{background:rgba(86,213,251,.14);color:#56D5FB}
 .process-num{color:#56D5FB}
+
+/* ——— Hero image fix 2026-12-21 ———
+   Slide 1 was an album-page composite (blur band + couple + text band);
+   it now uses hero-ceremony.webp cropped to the couple only.
+   Per-slide object-position keeps faces clear of the copy overlay;
+   gentle Ken Burns, active slide above fading ones, no ghost split. */
+.poster-slides{position:absolute;inset:0;overflow:hidden;background:#050A14}
+.poster-slide{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0;visibility:hidden;transform:none;
+  transition:opacity .9s ease,visibility 0s linear .9s;pointer-events:none}
+.poster-slide.is-active{opacity:1;visibility:visible;z-index:1;
+  transition:opacity .9s ease;animation:kenburns-soft 6s ease-out forwards}
+@keyframes kenburns-soft{from{transform:scale(1.035)}to{transform:scale(1)}}
+.poster-slide-1{object-position:50% 16%}
+.poster-slide-2{object-position:38% 30%}
+.poster-slide-3{object-position:62% 26%}
+.poster-slide-4{object-position:48% 34%}
+.poster-slide-5{object-position:50% 44%}
+@media(max-width:760px){
+  .poster-slide-1{object-position:50% 10%}
+  .poster-slide-2{object-position:42% 24%}
+  .poster-slide-3{object-position:66% 20%}
+  .poster-slide-4{object-position:50% 28%}
+  .poster-slide-5{object-position:50% 38%}
+}
+@media(prefers-reduced-motion:reduce){
+  .poster-slide{transition:none;animation:none!important}
+}
+@media(max-width:760px){
+  /* Mobile hero: photo block on top (faces fully visible, no side crop
+     cutting the couple), copy below on dark blue-black. */
+  .poster{display:flex;flex-direction:column;height:auto;min-height:0}
+  .poster-photo{position:relative;inset:auto;order:-1;z-index:0;
+    height:46svh;min-height:340px;overflow:hidden}
+  .poster::after{display:none}
+  .poster-copy{position:relative;order:0;max-width:none;
+    background:linear-gradient(180deg,#071120,#050A14);
+    padding:22px 20px 26px}
+  .poster-slide-1{object-position:50% 18%}
+  .poster-slide-2{object-position:40% 30%}
+  .poster-slide-3{object-position:60% 24%}
+  .poster-slide-4{object-position:50% 32%}
+  .poster-slide-5{object-position:50% 42%}
+}

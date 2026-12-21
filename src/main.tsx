@@ -356,7 +356,7 @@ function EnquiryCta({ href = '/contact', heading }: { href?: string; heading?: R
 /* ————————————————— Sections (shared across pages) ————————————————— */
 
 const heroSlides = [
-  { src: 'gallery/prk-12.webp', alt: 'A couple at their wedding ceremony, photographed by PRK Visuals', label: 'The ceremony' },
+  { src: 'hero-ceremony.webp', alt: 'A couple at their wedding ceremony, photographed by PRK Visuals', label: 'The ceremony' },
   { src: 'gallery/prk-10.webp', alt: 'A bride in profile with a red veil', label: 'The details' },
   { src: 'hero-couple.webp', alt: 'A bride smiling at the groom in warm backlight, photographed by PRK Visuals', label: 'The couple' },
   { src: 'gallery/prk-11.webp', alt: 'A wedding ritual with flowers', label: 'The rituals' },
@@ -380,7 +380,7 @@ function Cover() {
       <figure className="poster-photo poster-slides" aria-label="PRK Visuals wedding photographs">
         {heroSlides.map((h, i) => (
           <img key={h.src} src={MEDIA + h.src} alt={i === slide ? h.alt : ''}
-            className={`poster-slide${i === slide ? ' is-active' : ''}`}
+            className={`poster-slide poster-slide-${i + 1}${i === slide ? ' is-active' : ''}`}
             loading={i === 0 ? 'eager' : 'lazy'} aria-hidden={i !== slide} />
         ))}
       </figure>
