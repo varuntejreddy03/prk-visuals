@@ -2265,3 +2265,8 @@ body{color:#EAF4F9}
   .poster-slide-4{object-position:50% 32%}
   .poster-slide-5{object-position:50% 42%}
 }
+
+/* Location map (Contact) */
+.location-map{margin-top:22px;border:1px solid var(--rule-on-ink);border-radius:14px;overflow:hidden}
+.location-map iframe{display:block;width:100%;height:280px;border:0}
+@media(max-width:760px){.location-map iframe{height:230px}}

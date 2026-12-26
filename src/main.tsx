@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowRight, ArrowUp, Check, Copy, Mail, Menu, Phone, Play, X, MessageCircle, SquarePlay, Camera } from 'lucide-react';
+import { ArrowRight, ArrowUp, Check, Copy, Mail, MapPin, Menu, Phone, Play, X, MessageCircle, SquarePlay, Camera } from 'lucide-react';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/dm-serif-display';
 import '@fontsource/dm-serif-display/400-italic.css';
@@ -32,6 +32,9 @@ const phoneDisplay = '+91 91105 90830';
 const email = 'prkvisuals@gmail.com';
 const channel = 'https://www.youtube.com/@prkvisuals';
 const instagram = 'https://www.instagram.com/prk_visuals/';
+const locationLabel = 'Trunk Road, Kavali, Nellore, Andhra Pradesh 524201';
+const locationUrl = 'https://maps.google.com/?q=14.910583,79.992524';
+const locationEmbed = 'https://www.google.com/maps?q=14.910583,79.992524&output=embed';
 
 const films = [
   { id: '-xcKuJpjgpw', slug: 'karishma-ali-baig', title: 'Karishma & Ali Baig', kind: 'Wedding teaser', descriptor: 'A Beautiful Beginning — the teaser.', cover: 'film-one.webp', plate: 'Plate 01' },
@@ -734,6 +737,13 @@ function EnquirySection({
                 <span className="folio-label aqua">Instagram</span>
                 <span className="contact-value">@prk_visuals ↗</span>
               </a>
+              <a href={locationUrl} target="_blank" rel="noreferrer">
+                <span className="folio-label aqua">Location</span>
+                <span className="contact-value">{locationLabel} ↗</span>
+              </a>
+            </div>
+            <div className="location-map">
+              <iframe title="PRK Visuals location — Kavali, Andhra Pradesh" src={locationEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
             </div>
             <p className="enquire-steps">1 · You send the enquiry&nbsp;&nbsp;→&nbsp;&nbsp;2 · We confirm your date&nbsp;&nbsp;→&nbsp;&nbsp;3 · We talk through coverage</p>
           </div>
@@ -1704,6 +1714,9 @@ function App() {
               </a>
               <a href={instagram} target="_blank" rel="noreferrer">
                 <Camera size={15} /> Instagram — @prk_visuals
+              </a>
+              <a href={locationUrl} target="_blank" rel="noreferrer">
+                <MapPin size={15} /> {locationLabel}
               </a>
               <span className="colophon-domain">prkvisuals.com</span>
             </div>
